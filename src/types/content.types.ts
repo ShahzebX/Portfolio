@@ -23,8 +23,10 @@ export type Person = {
   avatar: string;
   /** Email address */
   email: string;
-  /** IANA time zone location */
-  location: IANATimeZone;
+  /** Display location (city, country) */
+  location: string;
+  /** Optional IANA time zone location */
+  timeZone?: IANATimeZone;
   /** Languages spoken */
   languages?: string[];
 };

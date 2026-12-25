@@ -92,9 +92,9 @@ export function ContactForm({ className }: ContactFormProps) {
             Get in Touch
           </h2>
           <p className="text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed mb-8">
-            Have a project in mind or just want to say hi? I'm always open to
-            discussing new projects, creative ideas or opportunities to be part
-            of your visions.
+            Have a technical question, architecture discussion, or project
+            inquiry? Feel free to send a message or connect via email or
+            LinkedIn.
           </p>
 
           <div className="flex flex-col gap-6">

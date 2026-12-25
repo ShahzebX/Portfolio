@@ -28,8 +28,8 @@ export default function Home() {
               Selected Projects
             </h2>
             <p className="text-base text-zinc-600 dark:text-zinc-400">
-              End-to-end applications spanning computer vision, full-stack
-              development, and ML deployment
+              Transactional backends, real-time architectures, and full-stack
+              web systems
             </p>
           </div>
           <div
@@ -38,7 +38,7 @@ export default function Home() {
           />
         </div>
 
-        <Projects range={[1, 4]} />
+        <Projects featuredOnly range={[1, 4]} />
 
         <div className="flex justify-center mt-4">
           <a

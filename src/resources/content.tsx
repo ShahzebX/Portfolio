@@ -13,17 +13,20 @@ const person: Person = {
   firstName: "Muhammad",
   lastName: "Shahzeb",
   name: `Muhammad Shahzeb`,
-  role: "Full-Stack Developer & Computer Vision Engineer",
+  role: "Backend & Full-Stack Software Engineer",
   avatar: "/images/avatar.png",
   email: "muhammadsfk@gmail.com",
-  location: "Asia/Karachi", // Expecting the IANA time zone identifier, e.g., 'Europe/Vienna'
+  location: "Lahore, Pakistan",
+  timeZone: "Asia/Karachi",
   languages: ["English", "Urdu"], // optional: Leave the array empty if you don't want to display languages
 };
 
 const newsletter: Newsletter = {
   display: false,
   title: <>Subscribe to {person.firstName}'s Newsletter</>,
-  description: <>Updates on AI/ML projects and full-stack development</>,
+  description: (
+    <>Updates on backend architecture and full-stack software engineering</>
+  ),
 };
 
 const social: Social = [
@@ -52,27 +55,25 @@ const social: Social = [
 
 const home: Home = {
   path: "/",
-  image: "/images/og/home.jpg",
+  image: `/api/og/generate?title=${encodeURIComponent(`${person.name} — ${person.role}`)}`,
   label: "Home",
-  title: `${person.name}'s Portfolio`,
-  description: `Portfolio website showcasing my work as a ${person.role}`,
-  headline: <>Full-Stack Developer & Computer Vision Engineer</>,
+  title: `${person.name} — ${person.role}`,
+  description:
+    "Backend & Full-Stack Software Engineer building scalable REST APIs, concurrency-safe relational systems, real-time and asynchronous architectures, and full-stack web applications with Node.js, PostgreSQL, TypeScript, React, and Java/Spring Boot.",
+  headline: <>Backend &amp; Full-Stack Software Engineer</>,
   featured: {
     display: true,
-    title: (
-      <div className="flex items-center gap-3">
-        <strong className="ml-4">New</strong>
-        <span className="w-px h-5 bg-blue-400/50" />
-        <span className="mr-1 text-blue-500">Featured Case Study</span>
-      </div>
-    ),
-    href: "/work/solar-panel-segmentation-fyp",
+    title: "EventDesk — Real-Time Ticketing Platform",
+    href: "/work/eventdesk-ticketing-platform",
   },
   subline: (
     <>
-      Architecting high-performance web applications and computer vision
-      systems. Specialized in deep learning, Next.js, and scalable cloud
-      infrastructure.
+      Building scalable APIs, concurrency-safe relational systems, real-time and
+      asynchronous architectures, and full-stack web applications with{" "}
+      <span className="font-medium text-zinc-900 dark:text-zinc-200">
+        Node.js, PostgreSQL, TypeScript, React, and Java/Spring Boot
+      </span>
+      .
     </>
   ),
 };
@@ -81,7 +82,7 @@ const about: About = {
   path: "/about",
   label: "About Me",
   title: `About Me – ${person.name}`,
-  description: `Meet ${person.name}, ${person.role} from ${person.location}`,
+  description: `Meet ${person.name}, ${person.role} based in ${person.location}.`,
   tableOfContent: {
     display: true,
     subItems: false,
@@ -98,12 +99,17 @@ const about: About = {
     title: "Introduction",
     description: (
       <>
-        I am a Software Engineer with a specialized focus on Full-Stack
-        Development and Computer Vision. With an experience of two years, I
-        bridge the gap between complex AI models and user-centric web
-        applications. My expertise spans building scalable distributed systems,
-        training state-of-the-art deep learning models, and crafting intuitive
-        frontend experiences.
+        <p>
+          I am a Backend &amp; Full-Stack Software Engineer focused on designing
+          reliable REST APIs, concurrency-safe relational systems, real-time
+          and queue-backed workflows, and responsive React applications.
+        </p>
+        <p>
+          Across full-stack builds in Node.js/Express, PostgreSQL, TypeScript,
+          React, and Java/Spring Boot, I emphasize transactional data integrity,
+          clean domain boundaries, automated testing, and containerized CI/CD
+          delivery.
+        </p>
       </>
     ),
   },
@@ -112,17 +118,38 @@ const about: About = {
     title: "Work Experience",
     experiences: [
       {
-        company: "Artificial Intelligence Community of Pakistan",
-        timeframe: "Jan 2025 - Present",
-        role: "Campus Co-Lead",
+        company: "WAMO Labs",
+        timeframe: "Nov 2026 - Present",
+        role: "Full-Stack Developer",
         achievements: [
           <>
-            Lead a diverse team to organize two monthly webinars with industry
-            experts, democratizing AI education for students across the region.
+            Developing and maintaining full-stack web features, RESTful backend
+            services, and relational database workflows using Node.js,
+            TypeScript, and React.
           </>,
           <>
-            Manage cross-departmental teams and facilitate knowledge-sharing
-            sessions on AI/ML topics.
+            Collaborating on API contract design, schema modeling,
+            authentication/authorization flows, and responsive client
+            integration with an emphasis on data integrity and maintainability.
+          </>,
+        ],
+        images: [],
+      },
+      {
+        company: "10Pearls",
+        timeframe: "Jul 2026 - Sep 2026",
+        role: "Software Engineering Intern",
+        achievements: [
+          <>
+            Engineered a stateless full-stack Contact Management System with
+            Java 21, Spring Boot 4, Spring Security (single-pass HS256 JWT),
+            MySQL, Flyway, and React 19.
+          </>,
+          <>
+            Implemented owner-scoped relational schemas with fail-safe Flyway
+            preflight migrations, transactional partial updates, 62 backend
+            tests (JUnit 5, MockMvc, Mockito), SonarQube gates, and multi-stage
+            Docker CI/CD.
           </>,
         ],
         images: [],
@@ -130,23 +157,17 @@ const about: About = {
       {
         company: "National Assembly of Pakistan",
         timeframe: "Jun 2025 - Aug 2025",
-        role: "Intern",
+        role: "Software Engineering Intern",
         achievements: [
           <>
-            Gained experience in operational management and cross-functional
-            collaboration in a government setting.
+            Designed and built a centralized Case Management &amp; Tracking
+            System (MERN) for the Litigation Department to replace manual
+            spreadsheet and paper workflows.
           </>,
-        ],
-        images: [],
-      },
-      {
-        company: "Sukkur IBA University",
-        timeframe: "Jan 2025 - Jun 2025",
-        role: "Hostel Coordinator",
-        achievements: [
           <>
-            Ensured smooth daily operations and resolved operational challenges
-            while acting as a bridge between residents, staff, and management.
+            Modeled 10 linked MongoDB collections for cases, courts, benches,
+            judges, and dated remarks, supporting multi-field document uploads,
+            permission-aware workflows, and printable legal reports.
           </>,
         ],
         images: [],
@@ -163,17 +184,8 @@ const about: About = {
           <>
             Bachelor of Science in Computer Science (Sep 2022 - Jun 2026)
             <br />
-            Specialized in Deep Learning, Computer Vision, and Full-Stack
-            Development.
-          </>
-        ),
-      },
-      {
-        name: "Google AI Essentials Specialization",
-        description: (
-          <>
-            Completed certifications in AI fundamentals, responsible AI usage,
-            and AI productivity tools.
+            Relevant Coursework: Enterprise Application Development, Data
+            Structures &amp; Algorithms, Database Systems, Software Engineering.
           </>
         ),
       },
@@ -184,68 +196,80 @@ const about: About = {
     title: "Technical Skills",
     skills: [
       {
-        title: "Languages & Tools",
+        title: "Backend",
         description: (
           <>
-            Core programming languages and development tools for building modern
-            applications.
+            Designing modular REST APIs, authentication systems, real-time
+            sockets, and background job workers.
           </>
-        ),
-        tags: [
-          { name: "JavaScript", icon: "javascript" },
-          { name: "TypeScript" },
-          { name: "Python" },
-          { name: "Git", icon: "github" },
-        ],
-        images: [],
-      },
-      {
-        title: "Frontend Development",
-        description: (
-          <>
-            Building responsive and performant user interfaces with modern
-            frameworks.
-          </>
-        ),
-        tags: [
-          { name: "React", icon: "react" },
-          { name: "Next.js", icon: "nextjs" },
-          { name: "Tailwind CSS", icon: "tailwind" },
-          { name: "Axios", icon: "axios" },
-        ],
-        images: [],
-      },
-      {
-        title: "Backend Development",
-        description: (
-          <>Creating scalable server-side applications and RESTful APIs.</>
         ),
         tags: [
           { name: "Node.js", icon: "nodejs" },
           { name: "Express.js", icon: "express" },
-          { name: "Flask", icon: "flask" },
-          { name: "MongoDB", icon: "mongodb" },
+          { name: "Java", icon: "java" },
+          { name: "Spring Boot", icon: "springboot" },
+          { name: "REST APIs", icon: "rest" },
+          { name: "Spring Security & JWT", icon: "jwt" },
+          { name: "Socket.IO", icon: "socketio" },
+          { name: "BullMQ", icon: "queue" },
+          { name: "Zod", icon: "zod" },
         ],
         images: [],
       },
       {
-        title: "AI / Computer Vision",
+        title: "Databases & Caching",
         description: (
           <>
-            Implementing deep learning models for computer vision tasks and
-            deploying them to production.
+            Modeling relational and document schemas with transactional
+            integrity, migrations, and queue caching.
           </>
         ),
         tags: [
-          { name: "PyTorch", icon: "pytorch" },
-          { name: "CNNs", icon: "cnn" },
-          { name: "Self-Supervised Learning", icon: "ssl" },
-          { name: "MIRNet", icon: "mirnet" },
-          { name: "BYOL", icon: "byol" },
-          { name: "MoCo v2", icon: "mocov2" },
-          { name: "Model Deployment", icon: "modeldeployment" },
-          { name: "RAG", icon: "rag" },
-          { name: "LLM Fine-Tuning", icon: "llmfine-tuning" },
+          { name: "PostgreSQL", icon: "postgresql" },
+          { name: "MySQL", icon: "mysql" },
+          { name: "MongoDB", icon: "mongodb" },
+          { name: "Prisma", icon: "prisma" },
+          { name: "Redis", icon: "redis" },
+          { name: "Spring Data JPA", icon: "sql" },
+          { name: "Flyway", icon: "sql" },
+          { name: "Mongoose", icon: "mongodb" },
+        ],
+        images: [],
+      },
+      {
+        title: "Frontend",
+        description: (
+          <>
+            Building responsive, type-safe single-page applications and role-guarded
+            client workflows.
+          </>
+        ),
+        tags: [
+          { name: "React", icon: "react" },
+          { name: "TypeScript", icon: "typescript" },
+          { name: "JavaScript", icon: "javascript" },
+          { name: "Tailwind CSS", icon: "tailwind" },
+          { name: "Vite", icon: "vite" },
+        ],
+        images: [],
+      },
+      {
+        title: "Tools & Engineering",
+        description: (
+          <>
+            Containerized delivery, automated testing, code quality gates, and
+            version control.
+          </>
+        ),
+        tags: [
+          { name: "Git", icon: "git" },
+          { name: "SQL", icon: "sql" },
+          { name: "Docker", icon: "docker" },
+          { name: "Nginx", icon: "nginx" },
+          { name: "GitHub Actions", icon: "githubactions" },
+          { name: "JUnit 5 & Mockito", icon: "junit" },
+          { name: "SonarQube", icon: "sonarqube" },
+          { name: "Maven" },
         ],
         images: [],
       },
@@ -269,9 +293,9 @@ const work: Work = {
   path: "/work",
   label: "Projects",
   title: `Projects – ${person.name}`,
-  description: `Design and dev projects by ${person.name}`,
-  // Create new project pages by adding a new .mdx file to app/blog/posts
-  // All projects will be listed on the /home and /work routes
+  description: `Backend and full-stack software engineering projects by ${person.name}`,
+  // Create new project pages by adding a new .mdx file to app/work/projects
+  // All projects will be listed on the / and /work routes
 };
 
 const gallery: Gallery = {

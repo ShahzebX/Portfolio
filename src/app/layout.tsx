@@ -4,41 +4,54 @@ import { fontSans, fontHeading, fontMono } from "@/lib/fonts";
 import Script from "next/script";
 
 import { Footer, Header, RouteGuard, Providers } from "@/components";
-import { home, person } from "@/resources";
+import { baseURL, home, person } from "@/resources";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(baseURL),
   title: {
     default: home.title,
     template: `%s | ${person.name}`,
   },
   description: home.description,
   keywords: [
-    "Full Stack Developer",
-    "Computer Vision Engineer",
-    "Machine Learning",
-    "PyTorch",
-    "Next.js",
-    "React",
+    "Backend Software Engineer",
+    "Full-Stack Software Engineer",
     "Node.js",
-    "Self-Supervised Learning",
-    "Deep Learning",
+    "Express.js",
+    "PostgreSQL",
+    "TypeScript",
+    "React",
+    "Java",
+    "Spring Boot",
+    "Prisma",
+    "Redis",
+    "REST APIs",
     person.name,
   ],
-  authors: [{ name: person.name, url: "https://shahzebx.dev" }],
+  authors: [{ name: person.name, url: baseURL }],
   creator: person.name,
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://shahzebx.dev",
+    url: baseURL,
     title: home.title,
     description: home.description,
     siteName: person.name,
+    images: [
+      {
+        url: home.image,
+        width: 1280,
+        height: 720,
+        alt: home.title,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: home.title,
     description: home.description,
+    images: [home.image],
     creator: "@shahzebx",
   },
   robots: {

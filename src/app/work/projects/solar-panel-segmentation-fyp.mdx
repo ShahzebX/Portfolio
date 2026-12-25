@@ -1,105 +1,46 @@
 ---
-title: "Solar Panel Segmentation (Final Year Project)"
-subtitle: "Self-supervised satellite segmentation · BYOL after MoCo/SimCLR instability"
-publishedAt: "2025-09-15"
-summary: "Self-supervised computer vision for satellite image segmentation. Explored MoCo v2 and BYOL to achieve stable representation learning for solar panel detection."
-github: ""
+title: "Automated Solar Panel Segmentation"
+subtitle: "Final Year Project · Self-Supervised Satellite Imagery Pipeline"
+publishedAt: "2026-05-15"
+order: 4
+featured: true
+summary: "Final Year Project exploring self-supervised representation learning (SimCLR, MoCo v2, BYOL) in PyTorch to segment solar panels from unlabeled satellite imagery where pixel-level masks are scarce."
+github: "" # TODO: Add repository or paper link once research is published
 demo: ""
 technologies:
   - "PyTorch"
-  - "Computer Vision"
-  - "BYOL"
-  - "SimCLR"
-  - "MoCo v2"
+  - "Python"
   - "Self-Supervised Learning"
+  - "BYOL"
+  - "Data Pipelines"
 responsibilities:
-  - "PyTorch self-supervised training loops (SimCLR / MoCo v2 / BYOL)"
-  - "Satellite imagery data pipeline (tiling/augmentations)"
-  - "Segmentation fine-tuning + evaluation tooling (in progress)"
+  - "Built reproducible satellite tile preprocessing, normalization, and augmentation pipelines in PyTorch"
+  - "Implemented and evaluated self-supervised pretraining loops (SimCLR, MoCo v2, BYOL)"
+  - "Instrumented representation health checks and downstream segmentation fine-tuning protocols"
 engineeringNotes:
-  - "Satellite tiles required heavy preprocessing + normalization to keep distributions stable"
-  - "MoCo v2 variants produced unstable representations → pivoted to BYOL"
-  - "Prioritized representation quality checks over fast convergence"
-  - "Segmentation quality limited by scarce labeled validation data"
-images:
-  - "/images/projects/solar-panel/cover-01.jpg"
+  - "Pivoted from contrastive SimCLR/MoCo v2 runs to BYOL to remove explicit negative-pair sensitivity under constrained compute"
+  - "Monitored feature distribution statistics alongside loss curves to detect partial representation collapse early"
+  - "Kept evaluation conservative and high-level while the underlying undergraduate research remains unpublished"
+# TODO: Add real satellite segmentation figure or pipeline diagram under public/images/projects/solar-panel/
+images: []
 team:
   - name: "Muhammad Shahzeb"
-    role: "ML Engineer & Researcher"
+    role: "Software Engineer & Undergraduate Researcher"
     avatar: "/images/avatar.png"
     linkedIn: "https://www.linkedin.com/in/shahzebx"
 ---
 
 ## Overview
 
-This Final Year Project explores **self-supervised learning (SSL)** as a practical way to segment solar panels from satellite imagery when labels are scarce. The end goal is a workflow that learns useful visual representations from unlabeled data first, then adapts to segmentation with a smaller set of masks.
+This Final Year Project investigates **self-supervised learning (SSL)** as a practical way to pretrain visual encoders on unlabeled satellite imagery before fine-tuning for pixel-level solar panel segmentation when labeled masks are scarce.
 
-## Problem statement (why annotation is hard)
+## Pipeline & Engineering Decisions
 
-Pixel-level segmentation labels are expensive in satellite imagery because:
+- **Two-Stage Architecture:** Pretrain an encoder via self-supervised learning on unlabeled satellite tiles, then attach a segmentation head for downstream fine-tuning with limited masks.
+- **Data Pipeline Engineering:** Satellite tiles present small targets, class imbalance, and sensor/lighting domain shifts, requiring careful tiling, normalization, and domain-appropriate augmentations rather than standard ImageNet transforms.
+- **Contrastive → BYOL Pivot:** Early SimCLR and MoCo v2 experiments proved sensitive to negative-pair collisions across visually similar rooftops and batch-size constraints; switching to **BYOL** stabilized optimization under tighter compute budgets.
+- **Instrumentation:** Paired training loss tracking with feature standard-deviation monitoring to surface representation collapse early rather than optimizing blindly on training loss.
 
-- **Small targets & scale variance**: panels can be tiny relative to the full image, and look different across zoom levels.
-- **Ambiguous boundaries**: glare, shadows, roof textures, and compression artifacts blur edges.
-- **Domain shift**: different sensors, seasons, locations, and lighting change the visual statistics.
-- **Class imbalance**: most pixels are “not panel”, so naïve sampling under-trains the minority class.
-- **Throughput constraints**: large images and tiling make “label more data” a slow solution.
+## Current Status
 
-## Initial approach (SimCLR + MoCo v2 variants)
-
-I used a two-stage plan:
-
-- **Stage 1**: pretrain an encoder on unlabeled satellite imagery (SSL)
-- **Stage 2**: attach a segmentation head and fine-tune on a limited mask set
-
-### SimCLR experiments
-
-- Trained with **in-batch negatives**, which pushes toward large batch sizes.
-- Tested augmentation policies (cropping, color jitter, blur) and learned quickly that **augmentations that work on ImageNet can be counterproductive** for satellite imagery.
-
-### MoCo v2 variants
-
-- Implemented **MoCo v2-style momentum encoder + queue** to reduce the need for huge batches.
-- Experimented with queue/momentum/temperature settings and augmentation mixes.
-
-## Failure analysis (what went wrong and why)
-
-The early contrastive runs were informative but not production-friendly:
-
-- **Resource limits**: stable contrastive training benefited from higher throughput (batches / resolution) than I consistently had.
-- **Instability**: training was sensitive to augmentation choices; some settings learned shortcuts instead of robust features.
-- **Satellite-specific negatives**: “negative pairs” are tricky when many tiles look similar (rooftops, roads, farmland), which can weaken the contrastive signal.
-- **Downstream uncertainty**: improvements in contrastive loss didn’t reliably translate to better segmentation behavior without careful evaluation tooling.
-
-## Pivot decision (why BYOL)
-
-I pivoted to **BYOL** because it:
-
-- Removes explicit negatives, reducing sensitivity to batch/queue dynamics.
-- Tends to be **more stable** under tighter compute budgets.
-- Lets me focus on representation quality and evaluation rather than constant tuning to prevent training collapse.
-
-## Results (honest summary)
-
-- BYOL training achieved a **clean, consistently decreasing loss curve**.
-- I monitored representation health via feature statistics; the **standard deviation stayed lower than expected**, which suggests limited feature diversity (and potential partial collapse).
-- Practically: it’s “learning something”, but it’s not yet at the level where I’m comfortable claiming strong downstream segmentation gains.
-
-## Limitations
-
-- **No headline metrics** yet: I’m avoiding unverifiable numbers until downstream segmentation evaluation is fully standardized.
-- **Evaluation still evolving**: linear-probe and small-label fine-tuning protocols need to be tightened for fair comparisons.
-- **Data pipeline tradeoffs**: tiling strategy and augmentations strongly affect what the model learns.
-
-## What I learned (technical takeaways)
-
-- How to implement and debug **SimCLR / MoCo v2 / BYOL** training loops in PyTorch.
-- Why **augmentation design is a first-class engineering problem** for SSL (especially outside ImageNet-like data).
-- How to instrument training beyond loss: collapse checks, feature distribution monitoring, and reproducibility.
-- How to structure a realistic CV workflow: pretraining → evaluation → segmentation fine-tuning, with iterative failure analysis.
-
-## Stack
-
-- PyTorch (training)
-- SSL: SimCLR, MoCo v2 variants, BYOL
-- ResNet-style encoders + segmentation fine-tuning pipeline
-- Satellite imagery preprocessing (tiling, normalization)
+- Kept concise and high-level while the underlying undergraduate research remains unpublished.

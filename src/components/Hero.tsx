@@ -4,7 +4,7 @@ import { home, person } from "@/resources";
 import { iconLibrary } from "@/resources/icons";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 function usePrefersReducedMotion(): boolean {
   const [reduced, setReduced] = useState(false);
@@ -26,10 +26,7 @@ export function Hero() {
   const [isVisible, setIsVisible] = useState(false);
   const textRef = useRef<HTMLDivElement | null>(null);
 
-  const contactLink = useMemo(() => `mailto:${person.email}`, []);
-
   const ArrowRightIcon = iconLibrary["arrowRight"];
-  const DocumentIcon = iconLibrary["document"];
 
   useEffect(() => {
     if (prefersReducedMotion) {
@@ -87,8 +84,8 @@ export function Hero() {
                   </span>
                   <span className="font-semibold">Featured Work</span>
                   <span className="text-zinc-300 dark:text-zinc-700">|</span>
-                  <span className="text-zinc-600 dark:text-zinc-400 truncate max-w-[200px] sm:max-w-xs">
-                    Solar Panel Segmentation
+                  <span className="text-zinc-600 dark:text-zinc-400 truncate max-w-[220px] sm:max-w-sm">
+                    {home.featured.title}
                   </span>
                   {ArrowRightIcon && (
                     <ArrowRightIcon className="w-4 h-4 text-zinc-400" />
@@ -143,20 +140,10 @@ export function Hero() {
               </Link>
 
               <Link
-                href="/resume.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 px-5 py-2 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white rounded-full font-medium text-sm ring-1 ring-zinc-200 dark:ring-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors"
-              >
-                {DocumentIcon && <DocumentIcon className="w-4 h-4" />}
-                Download Resume
-              </Link>
-
-              <Link
                 href="#contact"
                 className="group inline-flex items-center gap-2 px-5 py-2 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white rounded-full font-medium text-sm ring-1 ring-zinc-200 dark:ring-zinc-800 hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors"
               >
-                Contact Me
+                Get in Touch
               </Link>
             </div>
           </div>

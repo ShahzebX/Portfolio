@@ -158,6 +158,8 @@ export default async function Project({
         <ImageSlider
           images={post.metadata.images}
           title={post.metadata.title}
+          imageFit={post.metadata.imageFit}
+          technologies={post.metadata.technologies}
         />
       </div>
 
@@ -172,7 +174,7 @@ export default async function Project({
         <h2 className="text-2xl font-bold text-zinc-900 dark:text-white mb-6">
           Related projects
         </h2>
-        <Projects exclude={[post.slug]} range={[2]} />
+        <Projects featuredOnly exclude={[post.slug]} range={[1, 2]} />
       </div>
 
       <ScrollToHash />

@@ -1,74 +1,70 @@
 ---
-title: "Case Management System"
-subtitle: "Intranet-ready MERN · permissions-aware workflows"
-publishedAt: "2024-08-15"
-summary: "Centralized case tracking system (MERN) for managing hearings, master data, and document attachments with permission-aware UX—built for organizational intranet deployment."
+title: "Case Management & Tracking System"
+subtitle: "National Assembly of Pakistan · Containerized MERN & Nginx"
+publishedAt: "2025-08-15"
+order: 2
+featured: true
+summary: "Containerized MERN case management platform centralizing legal records, court hierarchies, hearing schedules, and document attachments. Combines a 10-collection Mongoose schema, multi-field uploads on persistent cloud volumes, and automated GitHub Actions deployments of same-origin Nginx/Express containers to Azure Container Apps."
 github: "https://github.com/Interns-PNA/case-management-system"
-demo: ""
+demo: "" # TODO: Add Live Demo URL if publicly deployed
 technologies:
-  - "React"
   - "Node.js"
+  - "Express 5"
   - "MongoDB"
-  - "Express"
-  - "Vite"
-  - "TypeScript"
+  - "React 19"
+  - "Docker"
+  - "Nginx"
+  - "GitHub Actions"
+  - "Tailwind CSS"
 responsibilities:
-  - "Designed MongoDB schemas + master data modules (courts, judges, statuses, subjects, etc.)"
-  - "Built React (Vite) UI: dashboard, forms, protected routes, permission-aware actions"
-  - "Implemented Express REST API: CRUD, filters, summary counts, file upload/download"
+  - "Modeled 10 linked Mongoose collections (Case, Court, Bench, Judge, Location, Department, Designation, SubjectMatter, Status, User) with embedded dated remarks"
+  - "Built Express 5 REST API with concurrent summary aggregations, local-date hearing calendar filters, and multi-field Multer document uploads"
+  - "Containerized Nginx + Express + React 19 with multi-stage Alpine Dockerfiles, volume-seeding entrypoints, and Azure Container Apps CI/CD"
 engineeringNotes:
-  - "Normalized ‘master data’ to keep case entry consistent and reduce duplication"
-  - "Chose disk-based document storage (Multer) to fit intranet/VM deployments without external dependencies"
-  - "Centralized permission checks (read-only vs read-write) via protected routes + guarded UI actions"
+  - "Nginx serves the React SPA (try_files fallback) and reverse-proxies /api/*, /uploads/*, and /health same-origin to an internal-only Express container"
+  - "/api/summary/counts executes 12 parallel queries via Promise.all including an $unwind/$count aggregation pipeline for dashboard metrics"
+  - "Startup entrypoint seeds empty Azure Files/Docker mounts non-destructively across scale-to-zero restarts; passwords hashed with bcryptjs (cost 12)"
 images:
-  - "/images/projects/case-management/LoginPage.png"
   - "/images/projects/case-management/Dashboard.png"
-  - "/images/projects/case-management/AddCase.png"
   - "/images/projects/case-management/Cases.png"
-  - "/images/projects/case-management/UserManagement.png"
+  - "/images/projects/case-management/AddCase.png"
   - "/images/projects/case-management/CaseSummary.png"
   - "/images/projects/case-management/PrintableReport.png"
+  - "/images/projects/case-management/UserManagement.png"
+  - "/images/projects/case-management/LoginPage.png"
 team:
   - name: "Muhammad Shahzeb"
-    role: "Full-Stack Developer"
+    role: "Software Engineering Intern"
     avatar: "/images/avatar.png"
     linkedIn: "https://www.linkedin.com/in/shahzebx"
 ---
 
 ## Overview
 
-Case information in many organizations is scattered across spreadsheets, inbox threads, and personal notes. This project centralizes case records into a searchable system with consistent master data (courts, judges, subject matters, etc.), enabling teams to track hearings, manage documentation, and answer operational questions quickly.
+Containerized MERN platform built during my internship at the National Assembly of Pakistan to centralize legal case tracking, court master data, hearing schedules, and document workflows—replacing scattered spreadsheets and paper tracking.
 
-### What it does
+## Verified Tech Stack
 
-- **Case lifecycle tracking**: create/update cases with rich metadata (status, court/location, subject, contacts, revenue, tasks)
-- **Hearing visibility**: dashboard summary counts + next-hearing date highlights
-- **Fast retrieval**: filtering by status and hearing-date ranges
-- **Master data modules**: courts, locations, benches, judges, departments, designations, statuses, subject matters
-- **Documents**: upload a main case file + per-remark attachments; download/open stored files
-- **User permissions**: `read-only` vs `read-write` access enforced in the UI
+- **Backend:** Node.js 22, Express 5, Mongoose 8, Multer 2, `bcryptjs`, CORS, `dotenv`
+- **Database:** MongoDB (Mongoose ODM; MongoDB 7 / Atlas)
+- **Frontend:** React 19, Vite 7, React Router 7, Tailwind CSS 4, Radix UI, Axios, Sonner, Lucide React
+- **DevOps & Tooling:** Docker (multi-stage Alpine), Docker Compose, Nginx, GitHub Actions (GHCR, Azure OIDC, Container Apps), Azure Files, PowerShell (`az` CLI), ESLint 9
 
-## Architecture
+## Architecture & Data Flow
 
-- **Frontend**: React (Vite) app using React Router, Axios, Tailwind + UI primitives
-- **Backend**: Express REST API with Mongoose models and Multer for multipart uploads
-- **Storage**: MongoDB for structured data; file uploads stored on disk (served from `backend/uploads/`)
+- **Same-Origin Proxy & SPA:** Nginx serves the React SPA (`try_files` fallback) and proxies `/api/*`, `/uploads/*`, and `/health` same-origin (`envsubst` routing, CORS allowlists) to an internal-only Express container.
+- **API & 10-Collection Schema:** Express REST API (`routes/`, `controllers/`, `middleware/`, `models/`) over 10 Mongoose collections: `Case` (referencing `Court`, `Location`, `SubjectMatter`, `Judge[]`, plus embedded `caseRemarks` with per-remark files), `Bench`, `Department`, `Designation`, `Status`, and `User`.
+- **Permission-Aware Client:** React `AuthContext` (`localStorage`/`sessionStorage`) and `ProtectedRoute` enforce `read-only` vs. `read-write` UI workflows.
 
-## Engineering Highlights
+## Key Engineering Highlights
 
-- **Normalized data model**: separated master data from cases to keep inputs consistent and reduce rework.
-- **Intranet-friendly deployment**: designed for VM/local-network hosting (reverse proxy → static UI + API → MongoDB).
-- **Permission-aware UX**: route protection + write-guarded actions to prevent accidental edits while keeping the app usable for read-only stakeholders.
-- **Demo/dev readiness**: added a seed script to generate realistic dataset for verification and demos.
+- **Multi-Collection Modeling & Aggregation:** Linked 10 collections via `ObjectId` references and `populate()`; built `/api/summary/counts` running 12 parallel queries (`Promise.all`), including an `$unwind`/`$count` task pipeline.
+- **Multi-Field Uploads & Persistent Storage:** Implemented Multer disk storage (`upload.fields`) with MIME allowlists and `10 MB` caps for case and remark files, paired with an entrypoint seeding empty Azure Files/Docker mounts across scale-to-zero restarts.
+- **Date-Range Filtering & Calendar:** Built local-date boundary filters (`startDate`/`endDate`) and status queries on `GET /api/cases` powering an interactive monthly hearing calendar and printable legal reports.
+- **Credential Hashing & Bootstrap:** Secured passwords via Mongoose `pre('save')` `bcryptjs` hooks (cost 12) and idempotent startup routines auto-seeding empty databases and an initial admin non-destructively.
+- **Cloud CI/CD & Health Probes:** Built GitHub Actions workflows with ESLint/Vite gates, Docker Buildx GHCR caching, Azure OIDC deploys, revision polling, and `/health` smoke tests (Nginx → Express → MongoDB).
 
-## Proof of work
+## Project Status & Links
 
-- Code: [Interns-PNA/case-management-system](https://github.com/Interns-PNA/case-management-system)
-- Screenshots: Use the images already referenced in the frontmatter
-
-## What I’d improve next
-
-- Replace hardcoded API URLs with `VITE_API_BASE_URL` + a centralized API client.
-- Harden auth for production (JWT/sessions), remove any startup credential reset behavior, and add password policy + lockout.
-- Add audit trail (who changed what/when) and exportable activity logs for compliance-heavy teams.
-- Add pagination + server-side searching for large datasets; standardize validation/error shape.
+- **Code:** [Interns-PNA/case-management-system](https://github.com/Interns-PNA/case-management-system)
+- **Status:** Functional MVP / Deployed Prototype — full-stack workflows, Dockerization, and Azure CI/CD complete; server-side API auth (JWT/sessions), pagination, and automated tests remain planned.

@@ -47,13 +47,29 @@ export default function Work() {
           {work.label}
         </h1>
         <p className="text-lg md:text-xl text-zinc-600 dark:text-zinc-400 max-w-2xl mx-auto">
-          A collection of projects demonstrating full-stack engineering,
-          computer vision research, and production ML deployment
+          Backend-first architectures, concurrency-safe APIs, containerized
+          full-stack platforms, and engineering case studies
         </p>
       </header>
 
-      {/* Projects Grid */}
-      <Projects layout="list" />
+      {/* Featured Projects */}
+      <Projects featuredOnly layout="list" />
+
+      {/* Earlier & Exploratory Projects */}
+      <section aria-labelledby="earlier-projects-heading" className="mt-16 pt-12 border-t border-zinc-200 dark:border-zinc-800">
+        <div className="mb-8">
+          <h2
+            id="earlier-projects-heading"
+            className="text-2xl font-bold text-zinc-900 dark:text-white mb-2"
+          >
+            Earlier &amp; Exploratory Projects
+          </h2>
+          <p className="text-sm text-zinc-600 dark:text-zinc-400">
+            Earlier full-stack and deep-learning builds archived from the main showcase.
+          </p>
+        </div>
+        <Projects archivedOnly layout="grid" />
+      </section>
     </div>
   );
 }

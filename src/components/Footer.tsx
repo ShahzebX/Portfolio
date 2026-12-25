@@ -17,12 +17,6 @@ export const Footer = () => {
             <span className="text-zinc-700 dark:text-zinc-300 font-medium">
               {person.name}
             </span>
-            <span className="hidden sm:inline">
-              <span className="mx-2 text-zinc-300 dark:text-zinc-700">·</span>
-              <span className="text-zinc-500 dark:text-zinc-500">
-                Built with Next.js · Deployed on Vercel
-              </span>
-            </span>
           </p>
 
           <div className="flex items-center gap-2">
@@ -46,11 +40,6 @@ export const Footer = () => {
             })}
           </div>
         </div>
-
-        {/* Mobile view tech stack */}
-        <p className="sm:hidden text-center text-xs text-zinc-500 dark:text-zinc-500 mt-4">
-          Built with Next.js · Deployed on Vercel
-        </p>
       </div>
 
       {/* Spacer for mobile nav */}

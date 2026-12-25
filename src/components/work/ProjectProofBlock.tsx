@@ -9,6 +9,11 @@ type ProjectProofBlockProps = {
   engineeringNotes?: string[];
 };
 
+const sanitizeUrl = (url?: string): string => {
+  const value = url?.trim();
+  return value && !/^todo\b/i.test(value) ? value : "";
+};
+
 export function ProjectProofBlock({
   githubRepoUrl,
   githubProfileUrl,
@@ -16,9 +21,9 @@ export function ProjectProofBlock({
   responsibilities,
   engineeringNotes,
 }: ProjectProofBlockProps) {
-  const cleanGithubRepoUrl = githubRepoUrl?.trim();
-  const cleanGithubProfileUrl = githubProfileUrl?.trim();
-  const cleanDemoUrl = demoUrl?.trim();
+  const cleanGithubRepoUrl = sanitizeUrl(githubRepoUrl);
+  const cleanGithubProfileUrl = sanitizeUrl(githubProfileUrl);
+  const cleanDemoUrl = sanitizeUrl(demoUrl);
   const cleanResponsibilities = (responsibilities || [])
     .map((item) => item.trim())
     .filter(Boolean);

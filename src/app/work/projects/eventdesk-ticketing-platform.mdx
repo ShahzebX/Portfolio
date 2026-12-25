@@ -1,0 +1,64 @@
+---
+title: "EventDesk — Real-Time Event & Ticketing Platform"
+subtitle: "PERN + Redis/BullMQ · Concurrency-Safe Bookings & WebSockets"
+publishedAt: "2026-10-15"
+order: 1
+featured: true
+summary: "EventDesk is a full-stack event management and ticketing platform built with Express 5, PostgreSQL/Prisma 7, Redis/BullMQ, Socket.IO, and React 19. It enforces concurrency-safe bookings via transactional row-locked updates while streaming live availability and notifications over WebSockets."
+github: "" # TODO: Add EventDesk GitHub repository URL
+demo: "" # TODO: Add EventDesk live demo URL
+technologies:
+  - "Node.js"
+  - "PostgreSQL"
+  - "Express 5"
+  - "Prisma 7"
+  - "Redis / BullMQ"
+  - "Socket.IO"
+  - "React 19"
+  - "Zod"
+responsibilities:
+  - "Modular Express 5 API domains (auth, users, events, bookings, reviews, notifications, audit) with Zod 4 validation and centralized AppError handling"
+  - "7-table PostgreSQL schema with Prisma 7 (@prisma/adapter-pg), composite indexes, soft deletes, and transactional JSONB audit logging"
+  - "Concurrency-safe booking/cancellation transactions, Redis/BullMQ background workers, and JWT-authenticated Socket.IO room feeds"
+engineeringNotes:
+  - "Conditional updateMany inside Prisma $transaction relies on PostgreSQL row locks to prevent overselling and duplicate ticket restoration (409 on race)"
+  - "15m access tokens paired with SHA-256 hashed 7d refresh tokens, atomic rotation, deactivation revocation, and single-flight frontend 401 refresh"
+  - "BullMQ queues commit mutations before enqueueing retryable notification fan-out and idempotent */15 reminder & */5 auto-completion cron jobs"
+# TODO: Add EventDesk UI screenshots or architecture diagram under public/images/projects/eventdesk/
+images: []
+team:
+  - name: "Muhammad Shahzeb"
+    role: "Backend & Full-Stack Software Engineer"
+    avatar: "/images/avatar.png"
+    linkedIn: "https://www.linkedin.com/in/shahzebx"
+---
+
+## Overview
+
+EventDesk is a full-stack event management and ticketing platform built for concurrency-safe bookings, role-based lifecycle control (`ADMIN`, `ORGANIZER`, `ATTENDEE`), real-time inventory sync, and asynchronous background jobs.
+
+## Verified Tech Stack
+
+- **Backend:** Node.js (ESM), Express 5, Zod 4, `jsonwebtoken`, `bcrypt`, Socket.IO 4, BullMQ 6, `cors`, `dotenv`
+- **Database & Caching:** PostgreSQL, Prisma 7 (`@prisma/client`, `@prisma/adapter-pg`, `pg`), Redis (BullMQ)
+- **Frontend:** React 19, Vite 8, React Router 7, Socket.IO Client 4, `lucide-react`
+- **Tooling:** Prisma CLI & SQL Migrations, ESLint 10, Nodemon
+
+## Architecture & Data Flow
+
+- **Modular API Layer:** Express 5 domains (`auth`, `users`, `events`, `bookings`, `reviews`, `notifications`, `audit`) separated into routes, controllers, Zod schemas, and services with centralized `AppError` handling.
+- **Relational Data Model:** 7 PostgreSQL tables (`User`, `RefreshToken`, `Event`, `Booking`, `Review`, `Notification`, `AuditLog`) with composite indexes, `deletedAt` soft deletes, and 1-level verified-booker review replies.
+- **Async & Real-Time Pipeline:** Prisma transactions commit state mutations before enqueueing BullMQ jobs (`notifications`, `events-maintenance`) and broadcasting Socket.IO updates to `event:<id>` and `user:<id>` rooms.
+- **Client Integration:** React 19 SPA with Vite proxy, role-guarded routes, Fetch API client, and persistent Socket.IO subscriptions.
+
+## Key Engineering Highlights
+
+- **Concurrency-Safe Inventory:** Engineered booking and cancellation flows inside Prisma `$transaction` blocks using conditional `updateMany` (`availableTickets >= quantity`, `status = 'CONFIRMED'`), relying on PostgreSQL row locks to eliminate overselling and duplicate restoration (`409` on races).
+- **JWT Rotation & RBAC:** Issued `15m` access tokens and SHA-256 hashed `7d` refresh tokens; `/refresh` atomically rotates tokens, user deactivation revokes active sessions, and middleware enforces `ADMIN`, `ORGANIZER`, and `ATTENDEE` permissions. The React client deduplicates concurrent `401` refreshes via a single-flight promise.
+- **Background Jobs & Schedulers:** Implemented Redis/BullMQ workers with exponential backoff (`3` attempts) for notification fan-out (bookings, cancellations, reviews, `@email` mentions) and cron schedules (`*/15` reminders via atomic `reminderSentAt: null` claims; `*/5` past-event auto-completion).
+- **Real-Time Sync & Audit Trail:** Authenticated Socket.IO handshakes for private `user:<id>` notification feeds while allowing guests in `event:<id>` for live `tickets:updated` counts. Critical mutations record transactional `AuditLog` (`JSONB` metadata) entries.
+
+## Project Status & Links
+
+- **Status:** Feature-complete full-stack build (automated tests, container/CI configs, and payment processing are not included in this build).
+- **Repository & Demo:** Repository and live walkthrough details available upon request.

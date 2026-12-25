@@ -13,6 +13,9 @@ type Metadata = {
   title: string;
   subtitle?: string;
   publishedAt: string;
+  order?: number;
+  featured?: boolean;
+  imageFit?: "cover" | "contain";
   summary: string;
   image?: string;
   images: string[];
@@ -25,8 +28,6 @@ type Metadata = {
   engineeringNotes?: string[];
   technologies?: string[];
 };
-
-import { notFound } from "next/navigation";
 
 function getMDXFiles(dir: string) {
   if (!fs.existsSync(dir)) {
@@ -98,6 +99,9 @@ function readMDXFile(filePath: string) {
     title: data.title || "",
     subtitle: data.subtitle || "",
     publishedAt: data.publishedAt || "",
+    order: typeof data.order === "number" ? data.order : undefined,
+    featured: typeof data.featured === "boolean" ? data.featured : true,
+    imageFit: data.imageFit === "contain" ? "contain" : "cover",
     summary: data.summary || "",
     image: data.image || "",
     images: Array.isArray(data.images)

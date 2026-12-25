@@ -121,7 +121,7 @@ const schema: SchemaConfig = {
   logo: "",
   type: "Person",
   name: "Muhammad Shahzeb",
-  description: "Full-Stack Developer & Computer Vision Engineer",
+  description: "Backend & Full-Stack Software Engineer",
   email: "muhammadsfk@gmail.com",
 };
 
