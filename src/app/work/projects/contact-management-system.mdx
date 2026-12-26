@@ -6,7 +6,7 @@ order: 3
 featured: true
 summary: "Full-stack contact manager built with Java 21, Spring Boot 4, MySQL/Flyway, and React 19. Delivers stateless JWT auth over a unified email/phone namespace, strict per-user isolation, transactional partial updates, and containerized CI/CD."
 github: "" # TODO: Add Contact Management System GitHub repository URL
-demo: "" # TODO: Add Contact Management System live demo URL
+demo: "https://contactms.shahzebx.dev"
 technologies:
   - "Java 21"
   - "Spring Boot 4"
@@ -24,8 +24,13 @@ engineeringNotes:
   - "JwtAuthFilter parses and validates HS256 tokens in a single parseClaimsOrNull call to avoid expiry races; UserService enforces cross-column email/phone uniqueness (409 Conflict)"
   - "Flyway V5–V6 migrations execute stored-procedure preflight checks (SIGNAL SQLSTATE '45000') to abort rather than drop orphaned rows before tightening NOT NULL FKs"
   - "@Transactional updateContact pre-validates payloads, preserves omitted fields/collections, and atomically replaces child aggregates via saveAndFlush"
-# TODO: Add Contact Management System UI screenshots or Swagger/architecture diagram under public/images/projects/contact-management/
-images: []
+images:
+  - "/images/projects/contact-management/dashboard.png"
+  - "/images/projects/contact-management/architecture-diagram.svg"
+  - "/images/projects/contact-management/search-filter.png"
+  - "/images/projects/contact-management/update-contact.png"
+  - "/images/projects/contact-management/multi-email-phone.png"
+  - "/images/projects/contact-management/sign-in.png"
 team:
   - name: "Muhammad Shahzeb"
     role: "Software Engineering Intern"
@@ -60,4 +65,5 @@ Multi-user contact management platform built with a stateless Spring Boot REST A
 ## Project Status & Links
 
 - **Status:** Complete, containerized full-stack project with CI/CD and 62 backend tests (production-structured; omits refresh tokens/reload persistence and frontend tests).
-- **Repository & Demo:** Repository and live walkthrough details available upon request.
+- **Live Demo:** [contactms.shahzebx.dev](https://contactms.shahzebx.dev)
+- **Repository:** Available upon request.

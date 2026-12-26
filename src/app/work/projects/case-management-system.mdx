@@ -4,6 +4,7 @@ subtitle: "National Assembly of Pakistan · Containerized MERN & Nginx"
 publishedAt: "2025-08-15"
 order: 2
 featured: true
+imageFit: "contain"
 summary: "Containerized MERN case management platform centralizing legal records, court hierarchies, hearing schedules, and document attachments. Combines a 10-collection Mongoose schema, multi-field uploads on persistent cloud volumes, and automated GitHub Actions deployments of same-origin Nginx/Express containers to Azure Container Apps."
 github: "https://github.com/Interns-PNA/case-management-system"
 demo: "" # TODO: Add Live Demo URL if publicly deployed
@@ -26,6 +27,7 @@ engineeringNotes:
   - "Startup entrypoint seeds empty Azure Files/Docker mounts non-destructively across scale-to-zero restarts; passwords hashed with bcryptjs (cost 12)"
 images:
   - "/images/projects/case-management/Dashboard.png"
+  - "/images/projects/case-management/architecture-diagram.svg"
   - "/images/projects/case-management/Cases.png"
   - "/images/projects/case-management/AddCase.png"
   - "/images/projects/case-management/CaseSummary.png"

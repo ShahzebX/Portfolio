@@ -101,7 +101,12 @@ function readMDXFile(filePath: string) {
     publishedAt: data.publishedAt || "",
     order: typeof data.order === "number" ? data.order : undefined,
     featured: typeof data.featured === "boolean" ? data.featured : true,
-    imageFit: data.imageFit === "contain" ? "contain" : "cover",
+    imageFit:
+      data.imageFit === "contain"
+        ? "contain"
+        : data.imageFit === "cover"
+          ? "cover"
+          : undefined,
     summary: data.summary || "",
     image: data.image || "",
     images: Array.isArray(data.images)
