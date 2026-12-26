@@ -7,6 +7,7 @@ import {
   HiEnvelope,
   HiCalendarDays,
   HiArrowRight,
+  HiArrowLeft,
   HiOutlineEye,
   HiOutlineEyeSlash,
   HiOutlineDocument,
@@ -16,6 +17,11 @@ import {
   HiOutlineCodeBracket,
   HiOutlinePhoto,
   HiOutlineServerStack,
+  HiOutlineClipboardDocument,
+  HiOutlineCheck,
+  HiOutlineArrowsPointingOut,
+  HiOutlineXMark,
+  HiOutlineExclamationTriangle,
 } from "react-icons/hi2";
 
 import {
@@ -79,7 +85,13 @@ import {
 export const iconLibrary: Record<string, IconType> = {
   arrowUpRight: HiArrowUpRight,
   arrowRight: HiArrowRight,
+  arrowLeft: HiArrowLeft,
   email: HiEnvelope,
+  copy: HiOutlineClipboardDocument,
+  check: HiOutlineCheck,
+  expand: HiOutlineArrowsPointingOut,
+  close: HiOutlineXMark,
+  alert: HiOutlineExclamationTriangle,
   globe: HiOutlineGlobeAsiaAustralia,
   person: PiUserCircleDuotone,
   grid: PiGridFourDuotone,

@@ -52,15 +52,16 @@ export function Projects({
   return (
     <div
       className={cn(
-        "w-full mb-10",
+        "w-full",
         isList
-          ? "flex flex-col gap-8"
+          ? "flex flex-col gap-6"
           : "grid grid-cols-1 md:grid-cols-2 gap-6",
       )}
     >
       {displayedProjects.map((post, index) => (
         <ProjectCard
           priority={index < 2}
+          slideOffsetIndex={index}
           key={post.slug}
           href={`/work/${post.slug}`}
           images={post.metadata.images}
