@@ -19,7 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function Work() {
   return (
-    <div className="max-w-5xl mx-auto px-4 pt-6 pb-12">
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-16">
       {/* JSON-LD Schema */}
       <script
         type="application/ld+json"
@@ -42,13 +42,13 @@ export default function Work() {
       />
 
       {/* Header Section */}
-      <header className="mb-12 text-center">
-        <h1 className="text-4xl md:text-5xl font-bold mb-4 text-zinc-900 dark:text-white">
+      <header className="mb-10 pb-8 border-b border-zinc-200/80 dark:border-zinc-800/80">
+        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight mb-3 text-zinc-950 dark:text-white">
           {work.label}
         </h1>
-        <p className="text-lg md:text-xl text-zinc-600 dark:text-zinc-400 max-w-2xl mx-auto">
+        <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl leading-relaxed">
           Backend-first architectures, concurrency-safe APIs, containerized
-          full-stack platforms, and engineering case studies
+          full-stack platforms, and engineering case studies.
         </p>
       </header>
 
@@ -56,16 +56,20 @@ export default function Work() {
       <Projects featuredOnly layout="list" />
 
       {/* Earlier & Exploratory Projects */}
-      <section aria-labelledby="earlier-projects-heading" className="mt-16 pt-12 border-t border-zinc-200 dark:border-zinc-800">
+      <section
+        aria-labelledby="earlier-projects-heading"
+        className="mt-16 pt-12 border-t border-zinc-200/80 dark:border-zinc-800/80"
+      >
         <div className="mb-8">
           <h2
             id="earlier-projects-heading"
-            className="text-2xl font-bold text-zinc-900 dark:text-white mb-2"
+            className="text-2xl font-bold tracking-tight text-zinc-950 dark:text-white mb-2"
           >
             Earlier &amp; Exploratory Projects
           </h2>
           <p className="text-sm text-zinc-600 dark:text-zinc-400">
-            Earlier full-stack and deep-learning builds archived from the main showcase.
+            Earlier full-stack and deep-learning builds archived from the main
+            showcase.
           </p>
         </div>
         <Projects archivedOnly layout="grid" />

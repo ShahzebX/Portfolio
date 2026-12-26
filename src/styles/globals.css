@@ -41,9 +41,10 @@ html {
 }
 
 body {
-  background-color: #ffffff;
-  color: #18181b;
+  background-color: #fafafa;
+  color: #09090b;
   font-family: var(--font-sans);
+  caret-color: var(--color-brand-500);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -51,6 +52,16 @@ body {
 .dark body {
   background-color: #09090b;
   color: #fafafa;
+}
+
+/* Themed browser scrollbars */
+html {
+  scrollbar-color: #d4d4d8 transparent;
+  scrollbar-width: thin;
+}
+
+html.dark {
+  scrollbar-color: #3f3f46 transparent;
 }
 
 /* Custom utilities */
@@ -98,13 +109,14 @@ h5,
 h6 {
   font-family: var(--font-heading);
   font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
 }
 
 /* Link styles for better accessibility */
 a {
   text-decoration: none;
+  text-underline-offset: 4px;
   transition: color 0.2s ease;
 }
 

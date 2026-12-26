@@ -15,7 +15,7 @@ function CustomLink({ href, children, ...props }: CustomLinkProps) {
     return (
       <Link
         href={href}
-        className="text-blue-600 dark:text-blue-400 hover:underline"
+        className="text-brand-700 dark:text-brand-400 hover:underline underline-offset-4"
         {...props}
       >
         {children}
@@ -27,7 +27,7 @@ function CustomLink({ href, children, ...props }: CustomLinkProps) {
     return (
       <a
         href={href}
-        className="text-blue-600 dark:text-blue-400 hover:underline"
+        className="text-brand-700 dark:text-brand-400 hover:underline underline-offset-4"
         {...props}
       >
         {children}
@@ -40,7 +40,7 @@ function CustomLink({ href, children, ...props }: CustomLinkProps) {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="text-blue-600 dark:text-blue-400 hover:underline"
+      className="text-brand-700 dark:text-brand-400 hover:underline underline-offset-4"
       {...props}
     >
       {children}
@@ -98,7 +98,7 @@ function createHeading(as: "h1" | "h2" | "h3" | "h4" | "h5" | "h6") {
       >
         <a
           href={`#${slug}`}
-          className="hover:text-blue-600 dark:hover:text-blue-400"
+          className="hover:text-brand-700 dark:hover:text-brand-400 transition-colors"
         >
           {children}
         </a>
@@ -184,7 +184,7 @@ function createHR() {
 
 function createBlockquote({ children }: { children: ReactNode }) {
   return (
-    <blockquote className="my-4 pl-4 border-l-4 border-blue-500 italic text-zinc-600 dark:text-zinc-400">
+    <blockquote className="my-4 pl-4 border-l-2 border-brand-500 italic text-zinc-600 dark:text-zinc-400">
       {children}
     </blockquote>
   );

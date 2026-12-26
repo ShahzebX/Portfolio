@@ -77,8 +77,8 @@ const NavButton: React.FC<NavButtonProps> = ({
       className={cn(
         "flex items-center gap-2 px-3 py-2 rounded-full text-sm font-medium transition-all focus:outline-none focus:ring-offset-2 focus:ring-offset-white dark:focus:ring-offset-zinc-900",
         selected
-          ? "bg-zinc-900 dark:bg-yellow-50 text-white dark:text-zinc-900 shadow-sm"
-          : "text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:text-zinc-900 dark:hover:text-white",
+          ? "bg-zinc-950 dark:bg-zinc-100 text-white dark:text-zinc-950 shadow-xs"
+          : "text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800/80 hover:text-zinc-950 dark:hover:text-white",
       )}
     >
       {IconComponent && (
@@ -97,7 +97,7 @@ export const Header = () => {
       <header className="fixed top-4 left-0 right-0 w-full flex justify-center z-50 pointer-events-none">
         <div className="pointer-events-auto">
           <nav
-            className="flex items-center gap-1 p-1.5 bg-white/90 dark:bg-zinc-900/90 backdrop-blur-xl border border-zinc-200/80 dark:border-zinc-700/80 rounded-full shadow-lg shadow-zinc-200/30 dark:shadow-black/30"
+            className="flex items-center gap-1 p-1.5 bg-white/85 dark:bg-zinc-900/85 backdrop-blur-xl border border-zinc-200/90 dark:border-zinc-800 rounded-full shadow-md shadow-zinc-900/5 dark:shadow-black/40"
             suppressHydrationWarning
             aria-label="Main navigation"
           >

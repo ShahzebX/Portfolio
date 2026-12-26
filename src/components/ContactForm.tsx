@@ -1,10 +1,11 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
-import { cn } from "@/lib/utils";
-import { iconLibrary } from "@/resources/icons";
-import { social } from "@/resources";
 import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import { CopyEmailButton } from "@/components/CopyEmailButton";
+import { cn } from "@/lib/utils";
+import { person, social } from "@/resources";
+import { iconLibrary } from "@/resources/icons";
 
 interface ContactFormProps {
   className?: string;
@@ -14,15 +15,15 @@ export function ContactForm({ className }: ContactFormProps) {
   const [status, setStatus] = useState<
     "idle" | "loading" | "success" | "error"
   >("idle");
+  const [feedbackMessage, setFeedbackMessage] = useState("");
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     subject: "",
     message: "",
   });
-  const timeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // Cleanup timeout on unmount
   useEffect(() => {
     return () => {
       if (timeoutRef.current) {
@@ -33,13 +34,13 @@ export function ContactForm({ className }: ContactFormProps) {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
-    // Clear any existing timeout
+
     if (timeoutRef.current) {
       clearTimeout(timeoutRef.current);
     }
-    
+
     setStatus("loading");
+    setFeedbackMessage("");
 
     try {
       const response = await fetch("/api/contact", {
@@ -50,23 +51,33 @@ export function ContactForm({ className }: ContactFormProps) {
         body: JSON.stringify(formData),
       });
 
-      if (!response.ok) throw new Error("Failed to send message");
+      const payload = (await response.json().catch(() => ({}))) as {
+        error?: string;
+      };
+
+      if (!response.ok) {
+        throw new Error(
+          payload.error ||
+            "Could not deliver your message right now. Please try again or email directly.",
+        );
+      }
 
       setStatus("success");
+      setFeedbackMessage(
+        "Message received — thank you for reaching out. I'll reply soon.",
+      );
       setFormData({ name: "", email: "", subject: "", message: "" });
-      
-      // Reset status after 3 seconds to allow sending another message
+
       timeoutRef.current = setTimeout(() => {
         setStatus("idle");
-      }, 3000);
+      }, 6000);
     } catch (error) {
-      console.error(error);
       setStatus("error");
-      
-      // Reset status after 5 seconds to allow retry
-      timeoutRef.current = setTimeout(() => {
-        setStatus("idle");
-      }, 5000);
+      setFeedbackMessage(
+        error instanceof Error
+          ? error.message
+          : "Could not deliver your message right now.",
+      );
     }
   };
 
@@ -79,29 +90,35 @@ export function ContactForm({ className }: ContactFormProps) {
     }));
   };
 
-  const SendIcon = iconLibrary["send"] || iconLibrary["arrowRight"];
-  const CheckIcon = iconLibrary["check"] || iconLibrary["checkmark"];
-  const AlertIcon = iconLibrary["alert"] || iconLibrary["warning"];
+  const SendIcon = iconLibrary["arrowRight"];
+  const CheckIcon = iconLibrary["check"];
+  const AlertIcon = iconLibrary["alert"];
+
+  const inputClasses =
+    "px-3.5 py-2.5 rounded-lg text-sm bg-zinc-50 dark:bg-zinc-950/80 text-zinc-950 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-colors";
 
   return (
-    <div className={cn("w-full max-w-5xl mx-auto", className)}>
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
-        {/* Left Column: Text & Socials */}
-        <div className="flex flex-col justify-center text-left">
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900 dark:text-white mb-4">
+    <div className={cn("w-full", className)}>
+      <div className="grid grid-cols-1 lg:grid-cols-[0.95fr_1.05fr] gap-10 lg:gap-14 items-start">
+        {/* Left Column: Heading & Direct Channels */}
+        <div className="flex flex-col text-left">
+          <h2
+            id="contact-heading"
+            className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-white mb-3"
+          >
             Get in Touch
           </h2>
-          <p className="text-lg text-zinc-600 dark:text-zinc-400 leading-relaxed mb-8">
+          <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed mb-8 max-w-md">
             Have a technical question, architecture discussion, or project
-            inquiry? Feel free to send a message or connect via email or
-            LinkedIn.
+            inquiry? Send a message or reach out directly via email or LinkedIn.
           </p>
 
-          <div className="flex flex-col gap-6">
-            <h3 className="text-sm font-semibold text-zinc-900 dark:text-white uppercase tracking-wider">
-              Connect with me
+          <div className="flex flex-col gap-3">
+            <h3 className="text-xs font-semibold text-zinc-500 dark:text-zinc-400">
+              Direct channels
             </h3>
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap gap-2">
+              <CopyEmailButton email={person.email} />
               {social.map((item) => {
                 const Icon = item.icon ? iconLibrary[item.icon] : null;
                 if (!item.link) return null;
@@ -111,9 +128,9 @@ export function ContactForm({ className }: ContactFormProps) {
                     href={item.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2 bg-zinc-100 dark:bg-zinc-800 rounded-full text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200 dark:hover:bg-zinc-700 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors text-sm font-medium"
+                    className="inline-flex items-center gap-2 px-3.5 py-2 bg-white dark:bg-zinc-900/70 border border-zinc-200/90 dark:border-zinc-800 rounded-lg text-zinc-700 dark:text-zinc-300 hover:border-zinc-300 dark:hover:border-zinc-700 hover:text-zinc-950 dark:hover:text-white transition-colors text-sm font-medium"
                   >
-                    {Icon && <Icon className="w-4 h-4" />}
+                    {Icon && <Icon className="w-4 h-4" aria-hidden="true" />}
                     {item.name}
                   </Link>
                 );
@@ -122,14 +139,14 @@ export function ContactForm({ className }: ContactFormProps) {
           </div>
         </div>
 
-        {/* Right Column: Form */}
-        <div className="bg-white dark:bg-zinc-900/50 p-6 sm:p-8 rounded-2xl border border-zinc-200 dark:border-zinc-800">
+        {/* Right Column: Form Card */}
+        <div className="bg-white dark:bg-zinc-900/70 p-6 sm:p-7 rounded-xl border border-zinc-200/90 dark:border-zinc-800">
           <form onSubmit={handleSubmit} className="flex flex-col gap-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="flex flex-col gap-2">
+              <div className="flex flex-col gap-1.5">
                 <label
                   htmlFor="name"
-                  className="text-sm font-medium text-zinc-700 dark:text-zinc-300"
+                  className="text-xs font-medium text-zinc-700 dark:text-zinc-300"
                 >
                   Name
                 </label>
@@ -138,16 +155,17 @@ export function ContactForm({ className }: ContactFormProps) {
                   id="name"
                   name="name"
                   required
+                  maxLength={100}
                   value={formData.name}
                   onChange={handleChange}
-                  className="px-4 py-2 rounded-lg bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-colors"
-                  placeholder="John Doe"
+                  className={inputClasses}
+                  placeholder="Alex Rivera"
                 />
               </div>
-              <div className="flex flex-col gap-2">
+              <div className="flex flex-col gap-1.5">
                 <label
                   htmlFor="email"
-                  className="text-sm font-medium text-zinc-700 dark:text-zinc-300"
+                  className="text-xs font-medium text-zinc-700 dark:text-zinc-300"
                 >
                   Email
                 </label>
@@ -156,18 +174,19 @@ export function ContactForm({ className }: ContactFormProps) {
                   id="email"
                   name="email"
                   required
+                  maxLength={254}
                   value={formData.email}
                   onChange={handleChange}
-                  className="px-4 py-2 rounded-lg bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-colors"
-                  placeholder="john@example.com"
+                  className={inputClasses}
+                  placeholder="alex@example.com"
                 />
               </div>
             </div>
 
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-1.5">
               <label
                 htmlFor="subject"
-                className="text-sm font-medium text-zinc-700 dark:text-zinc-300"
+                className="text-xs font-medium text-zinc-700 dark:text-zinc-300"
               >
                 Subject
               </label>
@@ -176,17 +195,18 @@ export function ContactForm({ className }: ContactFormProps) {
                 id="subject"
                 name="subject"
                 required
+                maxLength={200}
                 value={formData.subject}
                 onChange={handleChange}
-                className="px-4 py-2 rounded-lg bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-colors"
-                placeholder="Project Inquiry"
+                className={inputClasses}
+                placeholder="Architecture discussion or project inquiry"
               />
             </div>
 
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-1.5">
               <label
                 htmlFor="message"
-                className="text-sm font-medium text-zinc-700 dark:text-zinc-300"
+                className="text-xs font-medium text-zinc-700 dark:text-zinc-300"
               >
                 Message
               </label>
@@ -194,11 +214,12 @@ export function ContactForm({ className }: ContactFormProps) {
                 id="message"
                 name="message"
                 required
-                rows={5}
+                rows={4}
+                maxLength={5000}
                 value={formData.message}
                 onChange={handleChange}
-                className="px-4 py-2 rounded-lg bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 transition-colors resize-none"
-                placeholder="Tell me about your project..."
+                className={cn(inputClasses, "resize-none")}
+                placeholder="Share a few details..."
               />
             </div>
 
@@ -206,38 +227,78 @@ export function ContactForm({ className }: ContactFormProps) {
               type="submit"
               disabled={status === "loading" || status === "success"}
               className={cn(
-                "group inline-flex items-center justify-center gap-2 px-6 py-3 mt-2 rounded-full font-medium text-white transition-all",
+                "group inline-flex items-center justify-center gap-2 px-5 py-2.5 mt-1 rounded-lg text-sm font-medium transition-colors disabled:opacity-75",
                 status === "success"
-                  ? "bg-green-600 hover:bg-green-700"
+                  ? "bg-emerald-600 text-white"
                   : status === "error"
-                    ? "bg-red-600 hover:bg-red-700"
-                    : "bg-zinc-900 dark:bg-white dark:text-zinc-900 hover:bg-zinc-700 dark:hover:bg-zinc-200",
+                    ? "bg-red-600 hover:bg-red-700 text-white"
+                    : "bg-zinc-950 dark:bg-zinc-100 text-white dark:text-zinc-950 hover:bg-zinc-800 dark:hover:bg-white",
               )}
             >
               {status === "loading" ? (
                 <>
-                  <span className="w-4 h-4 border-2 border-white/20 border-t-white rounded-full animate-spin" />
+                  <span className="w-4 h-4 border-2 border-current/25 border-t-current rounded-full animate-spin" />
                   Sending...
                 </>
               ) : status === "success" ? (
                 <>
-                  {CheckIcon && <CheckIcon className="w-4 h-4" />}
+                  {CheckIcon && <CheckIcon className="w-4 h-4" aria-hidden="true" />}
                   Message Sent
                 </>
               ) : status === "error" ? (
                 <>
-                  {AlertIcon && <AlertIcon className="w-4 h-4" />}
-                  Try Again
+                  {AlertIcon && <AlertIcon className="w-4 h-4" aria-hidden="true" />}
+                  Retry Sending
                 </>
               ) : (
                 <>
                   Send Message
                   {SendIcon && (
-                    <SendIcon className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                    <SendIcon
+                      className="w-4 h-4 transition-transform group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    />
                   )}
                 </>
               )}
             </button>
+
+            {/* Actionable Inline Status & Recovery Banner */}
+            {status === "success" && feedbackMessage && (
+              <output
+                aria-live="polite"
+                className="flex items-start gap-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900/60 text-xs text-emerald-800 dark:text-emerald-300"
+              >
+                {CheckIcon && (
+                  <CheckIcon className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+                )}
+                <span>{feedbackMessage}</span>
+              </output>
+            )}
+
+            {status === "error" && feedbackMessage && (
+              <div
+                role="alert"
+                className="flex items-start gap-2.5 p-3 rounded-lg bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/60 text-xs text-red-800 dark:text-red-300"
+              >
+                {AlertIcon && (
+                  <AlertIcon className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
+                )}
+                <div className="flex flex-col gap-1">
+                  <span>{feedbackMessage}</span>
+                  <span>
+                    You can also email{" "}
+                    <a
+                      href={`mailto:${person.email}`}
+                      className="font-semibold underline underline-offset-2 hover:text-red-950 dark:hover:text-red-100"
+                    >
+                      {person.email}
+                    </a>{" "}
+                    directly.
+                  </span>
+                </div>
+              </div>
+            )}
           </form>
         </div>
       </div>

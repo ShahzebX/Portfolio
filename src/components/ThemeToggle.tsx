@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import { iconLibrary } from "@/resources/icons";
+import type React from "react";
+import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 
 export const ThemeToggle: React.FC = () => {
@@ -29,34 +29,35 @@ export const ThemeToggle: React.FC = () => {
     setCurrentTheme(nextTheme);
   };
 
-  const iconName = currentTheme === "dark" ? "light" : "dark";
-  // Use sun/moon icons - we'll use the calendar icon as fallback since we don't have sun/moon
-  const SunIcon = iconLibrary["globe"]; // placeholder - shows in dark mode to switch to light
-  const MoonIcon = iconLibrary["eye"]; // placeholder - shows in light mode to switch to dark
-
   if (!mounted) {
     return (
-      <button className="p-2 rounded-lg" aria-label="Toggle theme">
-        <div className="w-5 h-5" />
+      <button
+        type="button"
+        className="flex items-center justify-center p-2 rounded-full"
+        aria-label="Toggle theme"
+      >
+        <div className="w-4 h-4" />
       </button>
     );
   }
 
   return (
     <button
+      type="button"
       onClick={toggleTheme}
       className={cn(
-        "flex items-center justify-center p-2 rounded-lg transition-colors",
-        "text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800",
+        "flex items-center justify-center p-2 rounded-full transition-colors",
+        "text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800/80",
       )}
       aria-label={`Switch to ${currentTheme === "light" ? "dark" : "light"} mode`}
     >
       {currentTheme === "dark" ? (
         <svg
-          className="w-5 h-5"
+          className="w-4 h-4"
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
+          aria-hidden="true"
         >
           <path
             strokeLinecap="round"
@@ -67,10 +68,11 @@ export const ThemeToggle: React.FC = () => {
         </svg>
       ) : (
         <svg
-          className="w-5 h-5"
+          className="w-4 h-4"
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
+          aria-hidden="true"
         >
           <path
             strokeLinecap="round"
