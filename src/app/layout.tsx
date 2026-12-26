@@ -3,6 +3,7 @@ import { cn } from "@/lib/utils";
 import { fontSans, fontHeading, fontMono } from "@/lib/fonts";
 import Script from "next/script";
 
+import { Analytics } from "@vercel/analytics/next";
 import { Footer, Header, RouteGuard, Providers } from "@/components";
 import { baseURL, home, person } from "@/resources";
 import type { Metadata } from "next";
@@ -108,7 +109,7 @@ export default async function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-screen bg-yellow-50 dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 antialiased">
+      <body className="min-h-screen bg-zinc-50 dark:bg-zinc-950 text-zinc-950 dark:text-zinc-50 antialiased">
         <Providers>
           {/* Skip to main content for accessibility */}
           <a
@@ -118,30 +119,25 @@ export default async function RootLayout({
             Skip to main content
           </a>
 
-          {/* Subtle gradient background */}
+          {/* Clean neutral canvas with whisper-subtle top highlight */}
           <div
-            className="fixed inset-0 -z-10 bg-gradient-to-br from-yellow-50 via-white to-yellow-50 dark:from-zinc-950 dark:via-zinc-900 dark:to-zinc-950"
+            className="fixed inset-0 -z-10 bg-zinc-50 dark:bg-zinc-950"
             aria-hidden="true"
           />
-
-          {/* Subtle grid pattern */}
           <div
-            className="fixed inset-0 -z-10 opacity-[0.015] dark:opacity-[0.02]"
-            style={{
-              backgroundImage: `radial-gradient(circle, rgb(20 184 166 / 0.4) 1px, transparent 1px)`,
-              backgroundSize: "32px 32px",
-            }}
+            className="fixed inset-x-0 top-0 h-[420px] -z-10 bg-gradient-to-b from-brand-500/[0.04] dark:from-brand-400/[0.05] to-transparent pointer-events-none"
             aria-hidden="true"
           />
 
           <div className="flex flex-col min-h-screen">
-            <div className="h-16 hidden sm:block" aria-hidden="true" />
+            <div className="h-20 sm:h-24" aria-hidden="true" />
             <Header />
             <main id="main-content" className="flex-1 w-full">
               <RouteGuard>{children}</RouteGuard>
             </main>
             <Footer />
           </div>
+          <Analytics />
         </Providers>
       </body>
     </html>
