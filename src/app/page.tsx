@@ -1,15 +1,31 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { about, home, routes } from "@/resources";
-import { iconLibrary } from "@/resources/icons";
+import { Fragment } from "react";
 import { ContactForm, Hero } from "@/components";
 import { Posts } from "@/components/blog/Posts";
 import { Projects } from "@/components/work/Projects";
+import { about, home, routes } from "@/resources";
+import { iconLibrary } from "@/resources/icons";
 
 export const metadata: Metadata = {
   title: home.title,
   description: home.description,
 };
+
+const CORE_HIGHLIGHTS = new Set([
+  "Node.js",
+  "Express.js",
+  "Java",
+  "Spring Boot",
+  "PostgreSQL",
+  "Redis",
+  "Prisma",
+  "React",
+  "TypeScript",
+  "Docker",
+  "Git",
+  "SQL",
+]);
 
 export default function Home() {
   const ArrowRightIcon = iconLibrary["arrowRight"];
@@ -18,7 +34,7 @@ export default function Home() {
     <div className="w-full flex flex-col pb-12">
       <Hero />
 
-      {/* Selected Projects */}
+      {/* Selected Projects — 1 Flagship Spotlight + 2 Core Systems */}
       <section
         aria-labelledby="projects-heading"
         className="w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 border-t border-zinc-200/80 dark:border-zinc-800/80"
@@ -27,18 +43,18 @@ export default function Home() {
           <div className="flex flex-col gap-1.5">
             <h2
               id="projects-heading"
-              className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-white"
+              className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-white text-balance"
             >
               Selected Projects
             </h2>
-            <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400">
-              Transactional backends, real-time architectures, and full-stack
-              web systems.
+            <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 text-pretty">
+              Three production-structured backend &amp; full-stack builds with
+              architecture diagrams and deep-dive notes.
             </p>
           </div>
           <Link
             href="/work"
-            className="group inline-flex items-center gap-1.5 text-sm font-medium text-brand-700 dark:text-brand-400 hover:text-brand-800 dark:hover:text-brand-300 transition-colors shrink-0"
+            className="group inline-flex items-center gap-1.5 min-h-[44px] text-sm font-medium text-brand-700 dark:text-brand-400 hover:text-brand-800 dark:hover:text-brand-300 transition-colors shrink-0"
           >
             All Projects
             {ArrowRightIcon && (
@@ -50,7 +66,7 @@ export default function Home() {
           </Link>
         </div>
 
-        <Projects featuredOnly range={[1, 4]} />
+        <Projects featuredOnly layout="spotlight" range={[1, 3]} />
       </section>
 
       {/* Experience & Core Stack */}
@@ -62,17 +78,18 @@ export default function Home() {
           <div className="flex flex-col gap-1.5">
             <h2
               id="stack-heading"
-              className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-white"
+              className="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-950 dark:text-white text-balance"
             >
               Experience &amp; Core Stack
             </h2>
-            <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400">
-              Recent engineering roles and the production stack I build with.
+            <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 text-pretty">
+              Engineering roles across full-stack delivery, relational data
+              modeling, and containerized services.
             </p>
           </div>
           <Link
             href="/about"
-            className="group inline-flex items-center gap-1.5 text-sm font-medium text-brand-700 dark:text-brand-400 hover:text-brand-800 dark:hover:text-brand-300 transition-colors shrink-0"
+            className="group inline-flex items-center gap-1.5 min-h-[44px] text-sm font-medium text-brand-700 dark:text-brand-400 hover:text-brand-800 dark:hover:text-brand-300 transition-colors shrink-0"
           >
             Full Experience &amp; Bio
             {ArrowRightIcon && (
@@ -84,7 +101,7 @@ export default function Home() {
           </Link>
         </div>
 
-        {/* Clean Typographic Experience Ledger (no repetitive card trio) */}
+        {/* Clean Typographic Experience Ledger */}
         <div className="divide-y divide-zinc-200/80 dark:divide-zinc-800/80 border-y border-zinc-200/80 dark:border-zinc-800/80 mb-10">
           {about.work.experiences.map((exp) => (
             <div
@@ -99,32 +116,54 @@ export default function Home() {
                   {exp.role}
                 </span>
               </div>
-              <time className="font-mono text-xs tabular-nums text-zinc-500 dark:text-zinc-400 shrink-0">
+              <time className="font-mono text-xs tabular-nums text-zinc-600 dark:text-zinc-400 shrink-0">
                 {exp.timeframe}
               </time>
             </div>
           ))}
         </div>
 
-        {/* 4-Column Typographic Stack Index */}
+        {/* 4-Column Typographic Stack Ledger (zero pill clutter; non-breaking tech names, clean wrapping) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-          {about.technical.skills.map((group) => (
-            <div key={group.title} className="flex flex-col gap-3">
-              <h3 className="text-sm font-semibold text-zinc-950 dark:text-zinc-100">
-                {group.title}
-              </h3>
-              <div className="flex flex-wrap gap-1.5">
-                {group.tags?.map((tag) => (
-                  <span
-                    key={tag.name}
-                    className="px-2.5 py-1 text-xs font-medium text-zinc-700 dark:text-zinc-300 bg-white dark:bg-zinc-900 border border-zinc-200/90 dark:border-zinc-800 rounded-md"
-                  >
-                    {tag.name}
-                  </span>
-                ))}
+          {about.technical.skills.map((group) => {
+            const tags = group.tags ?? [];
+            return (
+              <div
+                key={group.title}
+                className="flex flex-col gap-2.5 pt-3 border-t border-zinc-200/80 dark:border-zinc-800/80 min-w-0"
+              >
+                <h3 className="font-heading text-sm font-semibold text-zinc-950 dark:text-zinc-50">
+                  {group.title}
+                </h3>
+                <p className="text-sm leading-7 text-zinc-600 dark:text-zinc-400">
+                  {tags.map((tag, idx) => (
+                    <Fragment key={tag.name}>
+                      {idx > 0 && " "}
+                      <span className="inline-block whitespace-nowrap">
+                        <span
+                          className={
+                            CORE_HIGHLIGHTS.has(tag.name)
+                              ? "font-medium text-zinc-950 dark:text-zinc-100"
+                              : undefined
+                          }
+                        >
+                          {tag.name}
+                        </span>
+                        {idx < tags.length - 1 && (
+                          <span
+                            className="text-zinc-400 dark:text-zinc-600"
+                            aria-hidden="true"
+                          >
+                            ,
+                          </span>
+                        )}
+                      </span>
+                    </Fragment>
+                  ))}
+                </p>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </section>
 

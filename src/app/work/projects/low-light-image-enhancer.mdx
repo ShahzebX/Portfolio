@@ -4,7 +4,7 @@ subtitle: "Colorization + low-light enhancement · Zero-DCE → MIRNet-style piv
 publishedAt: "2024-11-20"
 order: 6
 featured: false
-summary: "Flask-based CV web app that colorizes grayscale photos and improves low-light images via an inference-first pipeline, prioritizing stable results and predictable runtime over brittle training-heavy setups."
+summary: "Flask-based image restoration web app that colorizes grayscale photos and enhances low-light images via an inference-first pipeline, prioritizing stable output and predictable CPU runtime over brittle training-heavy setups."
 github: "https://github.com/ShahzebX/Image-Enhancement-DL"
 demo: ""
 technologies:
@@ -13,7 +13,7 @@ technologies:
   - "PyTorch"
   - "OpenCV"
   - "MIRNet"
-  - "React"
+  - "HTML/CSS/JS"
 responsibilities:
   - "Implemented end-to-end inference flows (colorization + low-light enhancement)"
   - "Flask web UI + API endpoint design, validation, and error handling"
@@ -33,74 +33,30 @@ team:
     linkedIn: "https://www.linkedin.com/in/shahzebx"
 ---
 
-## AI Image Enhancement Studio
+## Overview
 
-**One-line summary:**  
-Built a lightweight image restoration web app that colorizes grayscale photos and improves low-light images with predictable runtime—useful for real-world restoration workflows where “just increase exposure” fails.
+Built a lightweight image restoration web app that colorizes grayscale photos and improves low-light images with predictable CPU runtime—targeting real-world restoration workflows where simple exposure boosts amplify noise and wash out chroma.
 
-### Problem
+## Problem & Initial Pivot
 
-Two common restoration tasks are deceptively hard in production:
+- **Low-light enhancement:** Boosting raw brightness collapses signal-to-noise ratio in dark regions, clipping highlights and shifting color balance. Early **Zero-DCE** experiments plateaued outside curated benchmarks and introduced artifacts on real-world photos.
+- **Colorization:** Grayscale-to-color mapping is inherently ambiguous; naive histogram or tint heuristics produce flat, inconsistent results.
+- **Deterministic pivot:** Replaced Zero-DCE with a MIRNet-inspired deterministic enhancement pipeline (CLAHE + denoise + gamma + mild sharpening) in LAB/HSV color space so luminance adjustments preserve chroma reliably on CPU without training dependencies.
 
-- **Low-light enhancement**: boosting brightness often amplifies noise, clips highlights, and shifts colors because the signal-to-noise ratio collapses in dark regions.
-- **Colorization**: grayscale-to-color is fundamentally ambiguous—multiple valid colors can match the same luminance—so naive tinting or histogram tricks produce flat, inconsistent results.
+## Architecture & Engineering Decisions
 
-### Initial Approach & Failure
+- **Inference-First Design:** Packaged colorization (pre-trained OpenCV DNN Caffe model, Zhang et al., ECCV 2016) and low-light enhancement behind a unified Flask `/process` endpoint with health checks and deterministic error responses.
+- **Defensive Preprocessing:** Enforced file-type allowlists, upload size caps, and safe PIL → NumPy decoding before inference.
+- **Frontend Delivery:** Served an interactive before/after comparison UI (HTML/CSS/JavaScript) directly from Flask templates and static assets.
 
-- **Zero-DCE (low-light enhancement prototype)**
-- **Why it failed**: improvements plateaued on real images, generalized poorly outside the LOL-style distribution, and produced noise amplification / instability in extremely dark regions.
-- **What I learned**: for an end-user app, stability and predictable behavior matter more than a “clever” method that needs careful tuning to avoid artifacts.
+## Stack & Runtime
 
-### Final Solution
+- **Backend & Inference:** Python, Flask, OpenCV (DNN), NumPy, Pillow (PIL)
+- **Models:** Pre-trained Caffe colorization model (Zhang et al.), MIRNet-inspired deterministic enhancement pipeline
+- **Frontend:** HTML/CSS/JavaScript served via Flask templates
 
-- **Model architecture chosen**: a MIRNet-inspired enhancement strategy, shipped as a fast deterministic pipeline (CLAHE + denoise + gamma + mild sharpening) with an optional deep-model hook reserved for later.
-- **Why this model was better suited**: it’s stable across diverse inputs and is deployable on CPU without training-time dependencies.
-- **Data handling and preprocessing approach**: input validation (file type + size), defensive image decoding (PIL → NumPy), and color-space transforms (LAB/HSV) to adjust luminance while protecting chroma.
+## Trade-offs & Next Steps
 
-### Key Engineering Decisions
-
-- **Model choice reasoning**: used a pre-trained OpenCV-DNN Caffe colorization model (Zhang et al., ECCV 2016) to get consistent outputs without owning training.
-- **Inference vs training trade-offs**: the repo is intentionally inference-first—no training pipeline shipped—so the system stays reproducible and easy to deploy.
-- **Why this model instead of alternatives**: Zero-DCE introduced instability and domain-shift issues; the MIRNet-style pipeline provided a better reliability/latency trade-off for a web workflow.
-- **Deployment-related decisions**: packaged both pipelines behind a single Flask app with a unified `/process` endpoint, health checks, and predictable error responses.
-
-### My Role & Responsibilities
-
-- Dataset preparation and experimentation
-- Model training / fine-tuning
-- Evaluation and iteration
-- Backend or inference integration (if applicable)
-
-### Tech Stack
-
-**Modeling:** MIRNet-inspired enhancement pipeline (deterministic), Zhang et al. colorization model (Caffe)  
-**Frameworks:** Python, NumPy, OpenCV (DNN)  
-**Backend / Inference:** Flask, Pillow (PIL)  
-**Visualization / UI (if any):** HTML/CSS/JS frontend served from Flask templates/static
-
-### Results & Observations
-
-- Qualitative improvements: better midtone visibility and local contrast on underexposed images; plausible colorization on common portraits/objects.
-- Quantitative metrics: not included in the repository (no PSNR/SSIM/LPIPS harness shipped).
-- Limitations: severe underexposure can still reveal grain/noise after enhancement; colorization can pick implausible hues on rare objects, low-texture regions, or domain-shifted imagery.
-
-### Constraints & Challenges
-
-- Underexposed regions have low SNR, so any luminance lift risks noise amplification.
-- Domain shift (“in-the-wild” images vs curated datasets) quickly exposes brittle models.
-- Ambiguity in colorization means outputs are plausible guesses, not ground truth.
-- Deployment practicality: CPU-friendly inference, bounded uploads, and predictable error handling were prioritized over heavy training pipelines.
-
-### Proof of Work
-
-- GitHub Repository: https://github.com/ShahzebX/Image-Enhancement-DL
-- Sample Outputs:
-
-### What I’d Improve Next
-
-- Replace the classical enhancement path with a real trained MIRNet (or equivalent) checkpoint plus model/version management.
-- Add an evaluation harness with a fixed test set and PSNR/SSIM/LPIPS + runtime benchmarks.
-- Expand dataset coverage and document curation steps for better “in-the-wild” robustness.
-- Add batching/caching and optional GPU execution for higher-throughput deployment.
-
----
+- **Scope trade-offs:** Kept the repository strictly inference-first without shipping a training pipeline or PSNR/SSIM benchmark suite so the service remains lightweight and reproducible on CPU.
+- **Next milestones:** Swap in a trained MIRNet checkpoint with model versioning, add a fixed evaluation harness for quantitative regression tracking, and introduce optional GPU batching.
+- **Repository:** [ShahzebX/Image-Enhancement-DL](https://github.com/ShahzebX/Image-Enhancement-DL)

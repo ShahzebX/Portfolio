@@ -1,11 +1,11 @@
 ---
-title: "Contact Management System"
+title: "ContactSphere"
 subtitle: "10Pearls · Java 21, Spring Boot 4, MySQL/Flyway & React 19"
 publishedAt: "2026-09-15"
 order: 3
 featured: true
-summary: "Full-stack contact manager built with Java 21, Spring Boot 4, MySQL/Flyway, and React 19. Delivers stateless JWT auth over a unified email/phone namespace, strict per-user isolation, transactional partial updates, and containerized CI/CD."
-github: "" # TODO: Add Contact Management System GitHub repository URL
+summary: "ContactSphere is a full-stack contact management platform built with Java 21, Spring Boot 4, MySQL/Flyway, and React 19. Delivers stateless JWT auth over a unified email/phone namespace, strict per-user isolation, transactional partial updates, and containerized CI/CD."
+github: "" # TODO: Add ContactSphere GitHub repository URL
 demo: "https://contactms.shahzebx.dev"
 technologies:
   - "Java 21"
@@ -40,9 +40,9 @@ team:
 
 ## Overview
 
-Multi-user contact management platform built with a stateless Spring Boot REST API, Flyway-versioned MySQL schema, and React SPA for managing user-scoped contacts with multiple labeled emails and phone numbers.
+ContactSphere is a multi-user contact management platform built with a stateless Spring Boot REST API, Flyway-versioned MySQL schema, and React SPA for managing user-scoped contacts with multiple labeled emails and phone numbers.
 
-## Verified Tech Stack
+## Stack & Runtime
 
 - **Backend:** Java 21, Spring Boot 4.1.0, Spring Web MVC, Spring Security, Spring Data JPA, Jakarta Validation, JJWT 0.12.6 (HS256), BCrypt, Maven
 - **Database:** MySQL 8 (runtime), Flyway (`flyway-core`, `flyway-mysql`), H2 (tests)
@@ -59,11 +59,21 @@ Multi-user contact management platform built with a stateless Spring Boot REST A
 
 - **Race-Free JWT Auth & Unified Identity:** `JwtAuthFilter` parses and validates HS256 tokens in one `parseClaimsOrNull` call, eliminating expiry races. `UserService` enforces cross-column uniqueness across `email` and `phone`, mapping `DataIntegrityViolationException` to `409 Conflict`.
 - **Fail-Safe Flyway Migrations:** `V5`–`V6` run stored-procedure preflight checks (`SIGNAL SQLSTATE '45000'`) to abort rather than drop orphaned rows before tightening `NOT NULL` foreign keys.
+
+```sql
+-- Flyway preflight guard: abort migration instead of silently deleting orphaned rows
+IF EXISTS (SELECT 1 FROM contact WHERE user_id IS NULL) THEN
+  SIGNAL SQLSTATE '45000'
+    SET MESSAGE_TEXT = 'Migration aborted: contact contains rows with NULL user_id';
+END IF;
+
+ALTER TABLE contact
+  MODIFY COLUMN user_id BIGINT NOT NULL;
+```
 - **Transactional Partial Updates & Isolation:** All queries scope strictly by owner (`findByIdAndUser`, pagination capped at `100`). `@Transactional` `updateContact` pre-validates payloads, preserves omitted fields/collections, and atomically replaces child aggregates via `saveAndFlush`.
 - **Layered Testing & Delivery:** 62 backend tests (`@WebMvcTest`, `@DataJpaTest`, Mockito) run with SonarQube analysis and automated multi-stage GHCR Docker builds in GitHub Actions.
 
-## Project Status & Links
+## Trade-offs & Next Steps
 
-- **Status:** Complete, containerized full-stack project with CI/CD and 62 backend tests (production-structured; omits refresh tokens/reload persistence and frontend tests).
-- **Live Demo:** [contactms.shahzebx.dev](https://contactms.shahzebx.dev)
-- **Repository:** Available upon request.
+- **Scope trade-offs:** Kept bearer tokens strictly in React memory (avoiding `localStorage` XSS exposure) and prioritized 62 backend tests (`@WebMvcTest`, `@DataJpaTest`, Mockito) plus SonarQube gates; httpOnly refresh-token persistence across reloads and frontend E2E tests are planned for a future pass.
+- **Live Demo:** [contactms.shahzebx.dev](https://contactms.shahzebx.dev) · Want a walkthrough of the Spring Security or Flyway setup? [Get in touch](/#contact).

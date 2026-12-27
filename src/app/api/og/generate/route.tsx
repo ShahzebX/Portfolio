@@ -4,17 +4,19 @@ import { baseURL, person } from "@/resources";
 export const runtime = "nodejs";
 
 export async function GET(request: Request) {
-  let url = new URL(request.url);
-  let title = url.searchParams.get("title") || "Portfolio";
+  const url = new URL(request.url);
+  const title = url.searchParams.get("title") || `${person.name} — ${person.role}`;
 
   async function loadGoogleFont(font: string) {
-    const url = `https://fonts.googleapis.com/css2?family=${font}`;
-    const css = await (await fetch(url)).text();
-    const resource = css.match(/src: url\((.+)\) format\('(opentype|truetype)'\)/);
+    const fontUrl = `https://fonts.googleapis.com/css2?family=${font}`;
+    const css = await (await fetch(fontUrl)).text();
+    const resource = css.match(
+      /src: url\((.+)\) format\('(opentype|truetype)'\)/,
+    );
 
-    if (resource) {
+    if (resource?.[1]) {
       const response = await fetch(resource[1]);
-      if (response.status == 200) {
+      if (response.status === 200) {
         return await response.arrayBuffer();
       }
     }
@@ -26,80 +28,83 @@ export async function GET(request: Request) {
     <div
       style={{
         display: "flex",
+        flexDirection: "column",
+        justifyContent: "space-between",
         width: "100%",
         height: "100%",
-        padding: "6rem",
-        background: "#151515",
+        padding: "5rem 5.5rem",
+        background: "#121110",
+        color: "#FAF8F4",
+        borderTop: "10px solid #D94E28",
       }}
     >
       <div
         style={{
           display: "flex",
-          flexDirection: "column",
-          justifyContent: "center",
-          gap: "4rem",
-          fontStyle: "normal",
-          color: "white",
+          alignItems: "center",
+          fontSize: "2rem",
+          color: "#A49B8E",
+          letterSpacing: "-0.01em",
         }}
       >
-        <span
+        <span>shahzebx</span>
+        <span style={{ color: "#F07246" }}>.dev</span>
+      </div>
+
+      <div
+        style={{
+          fontSize: "4.5rem",
+          lineHeight: 1.12,
+          letterSpacing: "-0.03em",
+          color: "#FAF8F4",
+          fontWeight: 700,
+        }}
+      >
+        {title}
+      </div>
+
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          gap: "1.75rem",
+        }}
+      >
+        <img
+          src={`${baseURL}${person.avatar}`}
+          alt=""
           style={{
-            padding: "1rem",
-            fontSize: "6rem",
-            lineHeight: "8rem",
-            letterSpacing: "-0.05em",
-            whiteSpace: "wrap",
-            textWrap: "balance",
-            overflow: "hidden",
+            width: "5.5rem",
+            height: "5.5rem",
+            objectFit: "cover",
+            borderRadius: "16px",
+            border: "2px solid #292623",
           }}
-        >
-          {title}
-        </span>
+        />
         <div
           style={{
             display: "flex",
-            alignItems: "center",
-            gap: "5rem",
+            flexDirection: "column",
+            gap: "0.35rem",
           }}
         >
-          <img
-            src={baseURL + person.avatar}
+          <span
             style={{
-              width: "12rem",
-              height: "12rem",
-              objectFit: "cover",
-              borderRadius: "100%",
-            }}
-          />
-          <div
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              gap: "0.75rem",
+              fontSize: "2.25rem",
+              fontWeight: 700,
+              color: "#FAF8F4",
             }}
           >
-            <span
-              style={{
-                fontSize: "4.5rem",
-                lineHeight: "4.5rem",
-                whiteSpace: "pre-wrap",
-                textWrap: "balance",
-              }}
-            >
-              {person.name}
-            </span>
-            <span
-              style={{
-                fontSize: "2.5rem",
-                lineHeight: "2.5rem",
-                whiteSpace: "pre-wrap",
-                textWrap: "balance",
-                opacity: "0.6",
-              }}
-            >
-              {person.role}
-            </span>
-          </div>
+            {person.name}
+          </span>
+          <span
+            style={{
+              fontSize: "1.5rem",
+              color: "#F07246",
+            }}
+          >
+            {person.role}
+          </span>
         </div>
       </div>
     </div>,
@@ -108,9 +113,16 @@ export async function GET(request: Request) {
       height: 720,
       fonts: [
         {
-          name: "Geist",
-          data: await loadGoogleFont("Geist:wght@400"),
+          name: "Bricolage Grotesque",
+          data: await loadGoogleFont("Bricolage+Grotesque:wght@700"),
           style: "normal",
+          weight: 700,
+        },
+        {
+          name: "DM Sans",
+          data: await loadGoogleFont("DM+Sans:wght@400"),
+          style: "normal",
+          weight: 400,
         },
       ],
     },

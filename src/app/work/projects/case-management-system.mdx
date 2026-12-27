@@ -45,7 +45,7 @@ team:
 
 Containerized MERN platform built during my internship at the National Assembly of Pakistan to centralize legal case tracking, court master data, hearing schedules, and document workflows—replacing scattered spreadsheets and paper tracking.
 
-## Verified Tech Stack
+## Stack & Runtime
 
 - **Backend:** Node.js 22, Express 5, Mongoose 8, Multer 2, `bcryptjs`, CORS, `dotenv`
 - **Database:** MongoDB (Mongoose ODM; MongoDB 7 / Atlas)
@@ -55,6 +55,17 @@ Containerized MERN platform built during my internship at the National Assembly 
 ## Architecture & Data Flow
 
 - **Same-Origin Proxy & SPA:** Nginx serves the React SPA (`try_files` fallback) and proxies `/api/*`, `/uploads/*`, and `/health` same-origin (`envsubst` routing, CORS allowlists) to an internal-only Express container.
+
+```nginx
+# Same-origin reverse proxy keeping Express internal to the container network
+location /api/     { proxy_pass http://backend:5000; }
+location /uploads/ { proxy_pass http://backend:5000; }
+location = /health { proxy_pass http://backend:5000/health; }
+
+location / {
+  try_files $uri $uri/ /index.html;
+}
+```
 - **API & 10-Collection Schema:** Express REST API (`routes/`, `controllers/`, `middleware/`, `models/`) over 10 Mongoose collections: `Case` (referencing `Court`, `Location`, `SubjectMatter`, `Judge[]`, plus embedded `caseRemarks` with per-remark files), `Bench`, `Department`, `Designation`, `Status`, and `User`.
 - **Permission-Aware Client:** React `AuthContext` (`localStorage`/`sessionStorage`) and `ProtectedRoute` enforce `read-only` vs. `read-write` UI workflows.
 
@@ -66,7 +77,7 @@ Containerized MERN platform built during my internship at the National Assembly 
 - **Credential Hashing & Bootstrap:** Secured passwords via Mongoose `pre('save')` `bcryptjs` hooks (cost 12) and idempotent startup routines auto-seeding empty databases and an initial admin non-destructively.
 - **Cloud CI/CD & Health Probes:** Built GitHub Actions workflows with ESLint/Vite gates, Docker Buildx GHCR caching, Azure OIDC deploys, revision polling, and `/health` smoke tests (Nginx → Express → MongoDB).
 
-## Project Status & Links
+## Trade-offs & Next Steps
 
-- **Code:** [Interns-PNA/case-management-system](https://github.com/Interns-PNA/case-management-system)
-- **Status:** Functional MVP / Deployed Prototype — full-stack workflows, Dockerization, and Azure CI/CD complete; server-side API auth (JWT/sessions), pagination, and automated tests remain planned.
+- **Scope trade-offs:** Prioritized end-to-end litigation workflows, persistent Azure Files seeding across scale-to-zero restarts, and automated Azure OIDC deployments within the internship window; server-side JWT/session middleware, cursor pagination, and automated test coverage are mapped as the next hardening pass.
+- **Repository:** [Interns-PNA/case-management-system](https://github.com/Interns-PNA/case-management-system) · Questions on the deployment or data model? [Get in touch](/#contact).

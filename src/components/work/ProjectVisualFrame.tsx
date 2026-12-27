@@ -109,26 +109,27 @@ export function ProjectVisualFrame({
           "rounded-xl border border-zinc-200/90 dark:border-zinc-800",
       )}
     >
-      {/* Subtle browser chrome with human-readable slide caption */}
-      <div className="h-8 px-3 flex items-center gap-2 bg-zinc-100/95 dark:bg-zinc-900 border-b border-zinc-200/80 dark:border-zinc-800">
-        <div className="flex items-center gap-1.5 shrink-0" aria-hidden="true">
-          <span className="w-2 h-2 rounded-full bg-zinc-300 dark:bg-zinc-700" />
-          <span className="w-2 h-2 rounded-full bg-zinc-300 dark:bg-zinc-700" />
-          <span className="w-2 h-2 rounded-full bg-zinc-300 dark:bg-zinc-700" />
+      {/* Clean caption header on standalone case-study gallery views */}
+      {frameVariant === "standalone" && (
+        <div className="h-9 px-3.5 flex items-center justify-between gap-3 bg-zinc-100/90 dark:bg-zinc-900/90 border-b border-zinc-200/80 dark:border-zinc-800">
+          <span className="text-xs font-medium text-zinc-700 dark:text-zinc-300 truncate">
+            {contextLabel}
+          </span>
+          <span className="text-xs text-zinc-600 dark:text-zinc-400 shrink-0 hidden sm:inline">
+            {isDiagram ? "Architecture" : "Preview"}
+          </span>
         </div>
-        <div className="mx-auto px-2.5 py-0.5 rounded bg-white/80 dark:bg-zinc-950/70 border border-zinc-200/70 dark:border-zinc-800 text-[11px] text-zinc-600 dark:text-zinc-400 truncate max-w-[260px] sm:max-w-[340px]">
-          {contextLabel}
-        </div>
-        <div className="w-8 shrink-0" aria-hidden="true" />
-      </div>
+      )}
 
       {/* 16:10 viewport */}
       <div
         className={cn(
           "relative w-full aspect-[16/10] overflow-hidden transition-colors duration-300",
-          isContainedUi
-            ? "bg-zinc-100 dark:bg-zinc-900"
-            : "bg-zinc-50 dark:bg-zinc-950",
+          isDiagram
+            ? "bg-[#121110]"
+            : isContainedUi
+              ? "bg-zinc-100 dark:bg-zinc-900"
+              : "bg-zinc-50 dark:bg-zinc-950",
         )}
       >
         {cleanSrc ? (
@@ -145,7 +146,7 @@ export function ProjectVisualFrame({
                   "pointer-events-none opacity-0 transition-opacity duration-500",
                   resolvedPrevFit === "contain"
                     ? isPrevDiagram
-                      ? "object-contain p-3 sm:p-5"
+                      ? "object-contain"
                       : "object-contain p-2 sm:p-2.5"
                     : "object-cover object-top",
                 )}
@@ -159,10 +160,10 @@ export function ProjectVisualFrame({
               priority={priority}
               sizes={sizes}
               className={cn(
-                "transition-all duration-500",
+                "transition-transform duration-500",
                 resolvedFit === "contain"
                   ? isDiagram
-                    ? "object-contain p-3 sm:p-5"
+                    ? "object-contain"
                     : "object-contain p-2 sm:p-2.5"
                   : "object-cover object-top",
                 resolvedFit === "cover" &&
@@ -172,7 +173,6 @@ export function ProjectVisualFrame({
             />
           </>
         ) : (
-          /* TODO: Drop project UI screenshots or architecture diagram into public/images/projects/ and reference in MDX frontmatter */
           <div
             data-visual-placeholder="todo"
             className="relative w-full h-full flex flex-col items-center justify-center gap-3 p-6 text-center bg-zinc-50 dark:bg-zinc-950"
@@ -191,7 +191,7 @@ export function ProjectVisualFrame({
                   {technologies.slice(0, 3).map((tech) => (
                     <span
                       key={tech}
-                      className="px-2 py-0.5 rounded bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 text-[11px] text-zinc-600 dark:text-zinc-400"
+                      className="px-2 py-0.5 rounded bg-white dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 text-xs text-zinc-600 dark:text-zinc-400"
                     >
                       {tech}
                     </span>

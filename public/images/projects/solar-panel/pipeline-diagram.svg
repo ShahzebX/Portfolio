@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" role="img" aria-label="Automated Solar Panel Segmentation Pipeline Diagram">
   <defs>
     <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1" fill="#27272a" opacity="0.65"/>
+      <circle cx="2" cy="2" r="1" fill="#292623" opacity="0.65"/>
     </pattern>
     <radialGradient id="glow" cx="50%" cy="45%" r="55%">
-      <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.14"/>
-      <stop offset="100%" stop-color="#09090b" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#d94e28" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#121110" stop-opacity="0"/>
     </radialGradient>
     <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2dd4bf"/>
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#f07246"/>
     </marker>
     <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#f59e0b"/>
@@ -19,46 +19,46 @@
     </style>
   </defs>
 
-  <rect width="1280" height="800" fill="#09090b"/>
+  <rect width="1280" height="800" fill="#121110"/>
   <rect width="1280" height="800" fill="url(#dots)"/>
   <rect width="1280" height="800" fill="url(#glow)"/>
 
   <!-- Header -->
-  <text x="56" y="64" class="mono" font-size="13" fill="#2dd4bf" letter-spacing="2">HIGH-LEVEL RESEARCH PIPELINE</text>
-  <text x="56" y="102" class="sans" font-size="30" font-weight="700" fill="#fafafa">Automated Solar Panel Segmentation (FYP)</text>
-  <text x="56" y="130" class="sans" font-size="15" fill="#a1a1aa">Two-stage self-supervised learning workflow for scarce-label satellite imagery · PyTorch</text>
-  <line x1="56" y1="152" x2="1224" y2="152" stroke="#27272a" stroke-width="1"/>
+  <text x="56" y="64" class="mono" font-size="13" fill="#f07246" letter-spacing="2">HIGH-LEVEL RESEARCH PIPELINE</text>
+  <text x="56" y="102" class="sans" font-size="30" font-weight="700" fill="#faf8f4">Automated Solar Panel Segmentation (FYP)</text>
+  <text x="56" y="130" class="sans" font-size="15" fill="#a49b8e">Two-stage self-supervised learning workflow for scarce-label satellite imagery · PyTorch</text>
+  <line x1="56" y1="152" x2="1224" y2="152" stroke="#292623" stroke-width="1"/>
 
   <!-- Stage 0: Input Data -->
-  <rect x="56" y="236" width="248" height="316" rx="14" fill="#18181b" stroke="#3f3f46" stroke-width="1.5"/>
-  <rect x="56" y="236" width="248" height="44" rx="14" fill="#27272a"/>
-  <rect x="56" y="266" width="248" height="14" fill="#27272a"/>
-  <circle cx="80" cy="258" r="5" fill="#2dd4bf"/>
-  <text x="96" y="263" class="mono" font-size="12" font-weight="600" fill="#e4e4e7">DATA PIPELINE</text>
+  <rect x="56" y="236" width="248" height="316" rx="14" fill="#1b1917" stroke="#423d37" stroke-width="1.5"/>
+  <rect x="56" y="236" width="248" height="44" rx="14" fill="#292623"/>
+  <rect x="56" y="266" width="248" height="14" fill="#292623"/>
+  <circle cx="80" cy="258" r="5" fill="#f07246"/>
+  <text x="96" y="263" class="mono" font-size="12" font-weight="600" fill="#e5dfd6">DATA PIPELINE</text>
 
-  <text x="78" y="314" class="sans" font-size="19" font-weight="700" fill="#fafafa">Satellite Imagery</text>
-  <text x="78" y="336" class="mono" font-size="11.5" fill="#2dd4bf">unlabeled tile corpus</text>
+  <text x="78" y="314" class="sans" font-size="19" font-weight="700" fill="#faf8f4">Satellite Imagery</text>
+  <text x="78" y="336" class="mono" font-size="11.5" fill="#f07246">unlabeled tile corpus</text>
 
-  <rect x="78" y="358" width="204" height="44" rx="8" fill="#09090b" stroke="#27272a"/>
+  <rect x="78" y="358" width="204" height="44" rx="8" fill="#121110" stroke="#292623"/>
   <text x="92" y="384" class="sans" font-size="12.5" fill="#d4d4d8">Tiling &amp; normalization</text>
 
-  <rect x="78" y="412" width="204" height="44" rx="8" fill="#09090b" stroke="#27272a"/>
+  <rect x="78" y="412" width="204" height="44" rx="8" fill="#121110" stroke="#292623"/>
   <text x="92" y="438" class="sans" font-size="12.5" fill="#d4d4d8">Domain augmentations</text>
 
-  <rect x="78" y="466" width="204" height="58" rx="8" fill="#09090b" stroke="#27272a"/>
+  <rect x="78" y="466" width="204" height="58" rx="8" fill="#121110" stroke="#292623"/>
   <text x="92" y="489" class="sans" font-size="12" fill="#d4d4d8">Addresses class imbalance</text>
-  <text x="92" y="507" class="mono" font-size="10.5" fill="#71717a">&amp; lighting/sensor shift</text>
+  <text x="92" y="507" class="mono" font-size="10.5" fill="#766f66">&amp; lighting/sensor shift</text>
 
   <!-- Stage 1: SSL Pretraining -->
-  <rect x="372" y="204" width="444" height="380" rx="14" fill="#18181b" stroke="#14b8a6" stroke-width="1.5"/>
-  <rect x="372" y="204" width="444" height="44" rx="14" fill="#042f2e"/>
-  <rect x="372" y="234" width="444" height="14" fill="#042f2e"/>
-  <circle cx="396" cy="226" r="5" fill="#2dd4bf"/>
-  <text x="412" y="231" class="mono" font-size="12" font-weight="600" fill="#99f6e4">STAGE 1 · SELF-SUPERVISED PRETRAINING</text>
+  <rect x="372" y="204" width="444" height="380" rx="14" fill="#1b1917" stroke="#d94e28" stroke-width="1.5"/>
+  <rect x="372" y="204" width="444" height="44" rx="14" fill="#370f06"/>
+  <rect x="372" y="234" width="444" height="14" fill="#370f06"/>
+  <circle cx="396" cy="226" r="5" fill="#f07246"/>
+  <text x="412" y="231" class="mono" font-size="12" font-weight="600" fill="#ffc9b0">STAGE 1 · SELF-SUPERVISED PRETRAINING</text>
 
   <!-- Early contrastive box -->
-  <rect x="400" y="274" width="388" height="72" rx="10" fill="#09090b" stroke="#52525b" stroke-dasharray="5 4"/>
-  <text x="418" y="300" class="mono" font-size="11.5" fill="#a1a1aa">INITIAL EXPERIMENTS · CONTRASTIVE</text>
+  <rect x="400" y="274" width="388" height="72" rx="10" fill="#121110" stroke="#52525b" stroke-dasharray="5 4"/>
+  <text x="418" y="300" class="mono" font-size="11.5" fill="#a49b8e">INITIAL EXPERIMENTS · CONTRASTIVE</text>
   <text x="418" y="321" class="sans" font-size="14" font-weight="600" fill="#d4d4d8">SimCLR &amp; MoCo v2 variants</text>
   <text x="770" y="321" text-anchor="end" class="mono" font-size="10.5" fill="#f59e0b">negative-pair collision</text>
 
@@ -66,43 +66,43 @@
   <text x="610" y="367" class="mono" font-size="11" fill="#fde68a">pivot for stability</text>
 
   <!-- BYOL box -->
-  <rect x="400" y="384" width="388" height="104" rx="10" fill="#09090b" stroke="#14b8a6" stroke-width="1.5"/>
-  <text x="418" y="411" class="mono" font-size="11.5" fill="#2dd4bf">SELECTED APPROACH · NEGATIVE-FREE</text>
-  <text x="418" y="438" class="sans" font-size="20" font-weight="700" fill="#fafafa">BYOL Encoder Pretraining</text>
-  <text x="418" y="462" class="sans" font-size="12.5" fill="#a1a1aa">Stable optimization under constrained compute budgets</text>
+  <rect x="400" y="384" width="388" height="104" rx="10" fill="#121110" stroke="#d94e28" stroke-width="1.5"/>
+  <text x="418" y="411" class="mono" font-size="11.5" fill="#f07246">SELECTED APPROACH · NEGATIVE-FREE</text>
+  <text x="418" y="438" class="sans" font-size="20" font-weight="700" fill="#faf8f4">BYOL Encoder Pretraining</text>
+  <text x="418" y="462" class="sans" font-size="12.5" fill="#a49b8e">Stable optimization under constrained compute budgets</text>
 
   <!-- Collapse monitoring -->
-  <rect x="400" y="504" width="388" height="54" rx="8" fill="#09090b" stroke="#134e4a"/>
-  <text x="418" y="527" class="sans" font-size="12.5" font-weight="600" fill="#99f6e4">Representation Health Monitoring</text>
-  <text x="418" y="545" class="mono" font-size="10.5" fill="#5eead4">loss curves + feature std-dev collapse checks</text>
+  <rect x="400" y="504" width="388" height="54" rx="8" fill="#121110" stroke="#652212"/>
+  <text x="418" y="527" class="sans" font-size="12.5" font-weight="600" fill="#ffc9b0">Representation Health Monitoring</text>
+  <text x="418" y="545" class="mono" font-size="10.5" fill="#fa9e78">loss curves + feature std-dev collapse checks</text>
 
   <!-- Stage 2: Fine-tuning -->
-  <rect x="884" y="236" width="340" height="316" rx="14" fill="#18181b" stroke="#14b8a6" stroke-width="1.5"/>
-  <rect x="884" y="236" width="340" height="44" rx="14" fill="#042f2e"/>
-  <rect x="884" y="266" width="340" height="14" fill="#042f2e"/>
-  <circle cx="908" cy="258" r="5" fill="#2dd4bf"/>
-  <text x="924" y="263" class="mono" font-size="12" font-weight="600" fill="#99f6e4">STAGE 2 · FINE-TUNING</text>
+  <rect x="884" y="236" width="340" height="316" rx="14" fill="#1b1917" stroke="#d94e28" stroke-width="1.5"/>
+  <rect x="884" y="236" width="340" height="44" rx="14" fill="#370f06"/>
+  <rect x="884" y="266" width="340" height="14" fill="#370f06"/>
+  <circle cx="908" cy="258" r="5" fill="#f07246"/>
+  <text x="924" y="263" class="mono" font-size="12" font-weight="600" fill="#ffc9b0">STAGE 2 · FINE-TUNING</text>
 
-  <text x="908" y="314" class="sans" font-size="19" font-weight="700" fill="#fafafa">Segmentation Head</text>
-  <text x="908" y="336" class="mono" font-size="11.5" fill="#5eead4">scarce labeled mask set</text>
+  <text x="908" y="314" class="sans" font-size="19" font-weight="700" fill="#faf8f4">Segmentation Head</text>
+  <text x="908" y="336" class="mono" font-size="11.5" fill="#fa9e78">scarce labeled mask set</text>
 
-  <rect x="908" y="358" width="292" height="52" rx="8" fill="#09090b" stroke="#27272a"/>
-  <text x="924" y="381" class="sans" font-size="12.5" fill="#e4e4e7">Pretrained visual encoder</text>
-  <text x="924" y="398" class="mono" font-size="10.5" fill="#71717a">transferred SSL weights</text>
+  <rect x="908" y="358" width="292" height="52" rx="8" fill="#121110" stroke="#292623"/>
+  <text x="924" y="381" class="sans" font-size="12.5" fill="#e5dfd6">Pretrained visual encoder</text>
+  <text x="924" y="398" class="mono" font-size="10.5" fill="#766f66">transferred SSL weights</text>
 
-  <rect x="908" y="420" width="292" height="52" rx="8" fill="#09090b" stroke="#27272a"/>
-  <text x="924" y="443" class="sans" font-size="12.5" fill="#e4e4e7">Downstream evaluation</text>
-  <text x="924" y="460" class="mono" font-size="10.5" fill="#71717a">conservative validation protocol</text>
+  <rect x="908" y="420" width="292" height="52" rx="8" fill="#121110" stroke="#292623"/>
+  <text x="924" y="443" class="sans" font-size="12.5" fill="#e5dfd6">Downstream evaluation</text>
+  <text x="924" y="460" class="mono" font-size="10.5" fill="#766f66">conservative validation protocol</text>
 
-  <rect x="908" y="482" width="292" height="44" rx="8" fill="#09090b" stroke="#134e4a"/>
-  <text x="1054" y="509" text-anchor="middle" class="mono" font-size="12" font-weight="600" fill="#99f6e4">Pixel-Level Solar Panel Masks</text>
+  <rect x="908" y="482" width="292" height="44" rx="8" fill="#121110" stroke="#652212"/>
+  <text x="1054" y="509" text-anchor="middle" class="mono" font-size="12" font-weight="600" fill="#ffc9b0">Pixel-Level Solar Panel Masks</text>
 
   <!-- Main Arrows -->
-  <path d="M 304 394 L 366 394" stroke="#2dd4bf" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
-  <path d="M 816 394 L 878 394" stroke="#2dd4bf" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 304 394 L 366 394" stroke="#f07246" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 816 394 L 878 394" stroke="#f07246" stroke-width="2.5" fill="none" marker-end="url(#arrow)"/>
 
   <!-- Footer Note -->
-  <rect x="56" y="646" width="1168" height="84" rx="12" fill="#18181b" stroke="#27272a"/>
-  <text x="84" y="681" class="mono" font-size="11.5" fill="#2dd4bf" letter-spacing="1.4">NOTE · UNPUBLISHED UNDERGRADUATE RESEARCH</text>
-  <text x="84" y="707" class="sans" font-size="13.5" fill="#a1a1aa">Overview intentionally kept high-level while evaluation and publication are pending — positioned as a secondary engineering differentiator.</text>
+  <rect x="56" y="646" width="1168" height="84" rx="12" fill="#1b1917" stroke="#292623"/>
+  <text x="84" y="681" class="mono" font-size="11.5" fill="#f07246" letter-spacing="1.4">NOTE · UNPUBLISHED UNDERGRADUATE RESEARCH</text>
+  <text x="84" y="707" class="sans" font-size="13.5" fill="#a49b8e">Overview intentionally kept high-level while evaluation and publication are pending — positioned as a secondary engineering differentiator.</text>
 </svg>

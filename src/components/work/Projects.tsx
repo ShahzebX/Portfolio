@@ -1,11 +1,11 @@
-import { getPosts } from "@/utils/utils";
 import { ProjectCard } from "@/components";
 import { cn } from "@/lib/utils";
+import { getPosts } from "@/utils/utils";
 
 interface ProjectsProps {
   range?: [number, number?];
   exclude?: string[];
-  layout?: "grid" | "list";
+  layout?: "grid" | "list" | "spotlight";
   featuredOnly?: boolean;
   archivedOnly?: boolean;
 }
@@ -48,6 +48,7 @@ export function Projects({
     : sortedProjects;
 
   const isList = layout === "list";
+  const isSpotlight = layout === "spotlight";
 
   return (
     <div
@@ -58,26 +59,37 @@ export function Projects({
           : "grid grid-cols-1 md:grid-cols-2 gap-6",
       )}
     >
-      {displayedProjects.map((post, index) => (
-        <ProjectCard
-          priority={index < 2}
-          slideOffsetIndex={index}
-          key={post.slug}
-          href={`/work/${post.slug}`}
-          images={post.metadata.images}
-          imageFit={post.metadata.imageFit}
-          title={post.metadata.title}
-          subtitle={post.metadata.subtitle}
-          description={post.metadata.summary}
-          content={post.content}
-          avatars={
-            post.metadata.team?.map((member) => ({ src: member.avatar })) || []
-          }
-          link={post.metadata.link || ""}
-          layout={layout}
-          technologies={post.metadata.technologies || []}
-        />
-      ))}
+      {displayedProjects.map((post, index) => {
+        const cardLayout =
+          isSpotlight && index === 0
+            ? "featured"
+            : isList
+              ? "list"
+              : "grid";
+
+        return (
+          <ProjectCard
+            priority={index < 2}
+            key={post.slug}
+            href={`/work/${post.slug}`}
+            images={post.metadata.images}
+            imageFit={post.metadata.imageFit}
+            title={post.metadata.title}
+            subtitle={post.metadata.subtitle}
+            publishedAt={post.metadata.publishedAt}
+            description={post.metadata.summary}
+            content={post.content}
+            avatars={
+              post.metadata.team?.map((member) => ({ src: member.avatar })) ||
+              []
+            }
+            link={post.metadata.link || ""}
+            layout={cardLayout}
+            technologies={post.metadata.technologies || []}
+            className={isSpotlight && index === 0 ? "md:col-span-2" : undefined}
+          />
+        );
+      })}
     </div>
   );
 }

@@ -1,14 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" role="img" aria-label="Contact Management System Architecture Diagram">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" role="img" aria-label="ContactSphere Architecture Diagram">
   <defs>
     <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1" fill="#27272a" opacity="0.65"/>
+      <circle cx="2" cy="2" r="1" fill="#292623" opacity="0.65"/>
     </pattern>
     <radialGradient id="glow" cx="50%" cy="40%" r="55%">
-      <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.14"/>
-      <stop offset="100%" stop-color="#09090b" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#d94e28" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#121110" stop-opacity="0"/>
     </radialGradient>
     <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2dd4bf"/>
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#f07246"/>
     </marker>
     <style>
       .sans { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
@@ -16,146 +16,146 @@
     </style>
   </defs>
 
-  <rect width="1280" height="800" fill="#09090b"/>
+  <rect width="1280" height="800" fill="#121110"/>
   <rect width="1280" height="800" fill="url(#dots)"/>
   <rect width="1280" height="800" fill="url(#glow)"/>
 
   <!-- Header -->
-  <text x="56" y="64" class="mono" font-size="13" fill="#2dd4bf" letter-spacing="2">SYSTEM ARCHITECTURE</text>
-  <text x="56" y="102" class="sans" font-size="30" font-weight="700" fill="#fafafa">Contact Management System</text>
-  <text x="56" y="130" class="sans" font-size="15" fill="#a1a1aa">10Pearls · Stateless Java 21 / Spring Boot 4 REST API · Flyway-versioned MySQL · React 19 SPA</text>
-  <line x1="56" y1="152" x2="1224" y2="152" stroke="#27272a" stroke-width="1"/>
+  <text x="56" y="64" class="mono" font-size="13" fill="#f07246" letter-spacing="2">SYSTEM ARCHITECTURE</text>
+  <text x="56" y="102" class="sans" font-size="30" font-weight="700" fill="#faf8f4">ContactSphere</text>
+  <text x="56" y="130" class="sans" font-size="15" fill="#a49b8e">10Pearls · Stateless Java 21 / Spring Boot 4 REST API · Flyway-versioned MySQL · React 19 SPA</text>
+  <line x1="56" y1="152" x2="1224" y2="152" stroke="#292623" stroke-width="1"/>
 
   <!-- Column 1: Client -->
-  <rect x="56" y="216" width="248" height="320" rx="14" fill="#18181b" stroke="#3f3f46" stroke-width="1.5"/>
-  <rect x="56" y="216" width="248" height="44" rx="14" fill="#27272a"/>
-  <rect x="56" y="246" width="248" height="14" fill="#27272a"/>
-  <circle cx="80" cy="238" r="5" fill="#2dd4bf"/>
-  <text x="96" y="243" class="mono" font-size="12" font-weight="600" fill="#e4e4e7">FRONTEND · NGINX ALPINE</text>
+  <rect x="56" y="216" width="248" height="320" rx="14" fill="#1b1917" stroke="#423d37" stroke-width="1.5"/>
+  <rect x="56" y="216" width="248" height="44" rx="14" fill="#292623"/>
+  <rect x="56" y="246" width="248" height="14" fill="#292623"/>
+  <circle cx="80" cy="238" r="5" fill="#f07246"/>
+  <text x="96" y="243" class="mono" font-size="12" font-weight="600" fill="#e5dfd6">FRONTEND · NGINX ALPINE</text>
 
-  <text x="78" y="292" class="sans" font-size="19" font-weight="700" fill="#fafafa">React 19 + Vite 8</text>
-  <text x="78" y="314" class="mono" font-size="11.5" fill="#2dd4bf">React Router 7 · Axios 1</text>
+  <text x="78" y="292" class="sans" font-size="19" font-weight="700" fill="#faf8f4">React 19 + Vite 8</text>
+  <text x="78" y="314" class="mono" font-size="11.5" fill="#f07246">React Router 7 · Axios 1</text>
 
-  <rect x="78" y="336" width="204" height="44" rx="8" fill="#09090b" stroke="#134e4a"/>
-  <text x="92" y="355" class="sans" font-size="12" fill="#99f6e4">In-memory bearer token</text>
-  <text x="92" y="371" class="mono" font-size="10.5" fill="#5eead4">cleared on 401 / 403</text>
+  <rect x="78" y="336" width="204" height="44" rx="8" fill="#121110" stroke="#652212"/>
+  <text x="92" y="355" class="sans" font-size="12" fill="#ffc9b0">In-memory bearer token</text>
+  <text x="92" y="371" class="mono" font-size="10.5" fill="#fa9e78">cleared on 401 / 403</text>
 
-  <rect x="78" y="390" width="204" height="44" rx="8" fill="#09090b" stroke="#27272a"/>
+  <rect x="78" y="390" width="204" height="44" rx="8" fill="#121110" stroke="#292623"/>
   <text x="92" y="409" class="sans" font-size="12" fill="#d4d4d8">Protected / Guest routes</text>
-  <text x="92" y="425" class="mono" font-size="10.5" fill="#71717a">AuthProvider interceptors</text>
+  <text x="92" y="425" class="mono" font-size="10.5" fill="#766f66">AuthProvider interceptors</text>
 
-  <rect x="78" y="444" width="204" height="44" rx="8" fill="#09090b" stroke="#27272a"/>
+  <rect x="78" y="444" width="204" height="44" rx="8" fill="#121110" stroke="#292623"/>
   <text x="92" y="463" class="sans" font-size="12" fill="#d4d4d8">Debounced search &amp; paging</text>
-  <text x="92" y="479" class="mono" font-size="10.5" fill="#71717a">stale-page clamping</text>
+  <text x="92" y="479" class="mono" font-size="10.5" fill="#766f66">stale-page clamping</text>
 
-  <text x="78" y="514" class="mono" font-size="10.5" fill="#71717a">immutable assets + SPA fallback</text>
+  <text x="78" y="514" class="mono" font-size="10.5" fill="#766f66">immutable assets + SPA fallback</text>
 
   <!-- Column 2: Spring Boot Layered API -->
-  <rect x="368" y="200" width="468" height="352" rx="14" fill="#18181b" stroke="#14b8a6" stroke-width="1.5"/>
-  <rect x="368" y="200" width="468" height="44" rx="14" fill="#042f2e"/>
-  <rect x="368" y="230" width="468" height="14" fill="#042f2e"/>
-  <circle cx="392" cy="222" r="5" fill="#2dd4bf"/>
-  <text x="408" y="227" class="mono" font-size="12" font-weight="600" fill="#99f6e4">JAVA 21 · SPRING BOOT 4.1.0</text>
+  <rect x="368" y="200" width="468" height="352" rx="14" fill="#1b1917" stroke="#d94e28" stroke-width="1.5"/>
+  <rect x="368" y="200" width="468" height="44" rx="14" fill="#370f06"/>
+  <rect x="368" y="230" width="468" height="14" fill="#370f06"/>
+  <circle cx="392" cy="222" r="5" fill="#f07246"/>
+  <text x="408" y="227" class="mono" font-size="12" font-weight="600" fill="#ffc9b0">JAVA 21 · SPRING BOOT 4.1.0</text>
 
   <!-- Security Filter -->
-  <rect x="394" y="264" width="416" height="58" rx="10" fill="#09090b" stroke="#14b8a6"/>
-  <text x="412" y="288" class="sans" font-size="14" font-weight="700" fill="#99f6e4">Stateless SecurityFilterChain + JwtAuthFilter</text>
-  <text x="412" y="308" class="mono" font-size="11" fill="#5eead4">single-pass HS256 parseClaimsOrNull · BCrypt · JJWT 0.12.6</text>
+  <rect x="394" y="264" width="416" height="58" rx="10" fill="#121110" stroke="#d94e28"/>
+  <text x="412" y="288" class="sans" font-size="14" font-weight="700" fill="#ffc9b0">Stateless SecurityFilterChain + JwtAuthFilter</text>
+  <text x="412" y="308" class="mono" font-size="11" fill="#fa9e78">single-pass HS256 parseClaimsOrNull · BCrypt · JJWT 0.12.6</text>
 
-  <path d="M 602 322 L 602 338" stroke="#2dd4bf" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M 602 322 L 602 338" stroke="#f07246" stroke-width="2" marker-end="url(#arrow)"/>
 
   <!-- Layered Pipeline -->
-  <rect x="394" y="344" width="126" height="114" rx="10" fill="#09090b" stroke="#3f3f46"/>
-  <text x="457" y="370" text-anchor="middle" class="mono" font-size="11" fill="#2dd4bf">CONTROLLERS</text>
-  <text x="457" y="396" text-anchor="middle" class="sans" font-size="12" fill="#e4e4e7">AuthController</text>
-  <text x="457" y="416" text-anchor="middle" class="sans" font-size="12" fill="#e4e4e7">ContactController</text>
-  <text x="457" y="440" text-anchor="middle" class="mono" font-size="10" fill="#71717a">Jakarta Validation</text>
+  <rect x="394" y="344" width="126" height="114" rx="10" fill="#121110" stroke="#423d37"/>
+  <text x="457" y="370" text-anchor="middle" class="mono" font-size="11" fill="#f07246">CONTROLLERS</text>
+  <text x="457" y="396" text-anchor="middle" class="sans" font-size="12" fill="#e5dfd6">AuthController</text>
+  <text x="457" y="416" text-anchor="middle" class="sans" font-size="12" fill="#e5dfd6">ContactController</text>
+  <text x="457" y="440" text-anchor="middle" class="mono" font-size="10" fill="#766f66">Jakarta Validation</text>
 
-  <path d="M 520 401 L 535 401" stroke="#2dd4bf" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M 520 401 L 535 401" stroke="#f07246" stroke-width="2" marker-end="url(#arrow)"/>
 
-  <rect x="539" y="344" width="126" height="114" rx="10" fill="#09090b" stroke="#3f3f46"/>
-  <text x="602" y="370" text-anchor="middle" class="mono" font-size="11" fill="#2dd4bf">SERVICES</text>
-  <text x="602" y="396" text-anchor="middle" class="sans" font-size="12" fill="#e4e4e7">UserService</text>
-  <text x="602" y="416" text-anchor="middle" class="sans" font-size="12" fill="#e4e4e7">ContactService</text>
-  <text x="602" y="440" text-anchor="middle" class="mono" font-size="10" fill="#71717a">@Transactional</text>
+  <rect x="539" y="344" width="126" height="114" rx="10" fill="#121110" stroke="#423d37"/>
+  <text x="602" y="370" text-anchor="middle" class="mono" font-size="11" fill="#f07246">SERVICES</text>
+  <text x="602" y="396" text-anchor="middle" class="sans" font-size="12" fill="#e5dfd6">UserService</text>
+  <text x="602" y="416" text-anchor="middle" class="sans" font-size="12" fill="#e5dfd6">ContactService</text>
+  <text x="602" y="440" text-anchor="middle" class="mono" font-size="10" fill="#766f66">@Transactional</text>
 
-  <path d="M 665 401 L 680 401" stroke="#2dd4bf" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M 665 401 L 680 401" stroke="#f07246" stroke-width="2" marker-end="url(#arrow)"/>
 
-  <rect x="684" y="344" width="126" height="114" rx="10" fill="#09090b" stroke="#3f3f46"/>
-  <text x="747" y="370" text-anchor="middle" class="mono" font-size="11" fill="#2dd4bf">REPOSITORIES</text>
-  <text x="747" y="396" text-anchor="middle" class="sans" font-size="12" fill="#e4e4e7">UserRepository</text>
-  <text x="747" y="416" text-anchor="middle" class="sans" font-size="12" fill="#e4e4e7">ContactRepository</text>
-  <text x="747" y="440" text-anchor="middle" class="mono" font-size="10" fill="#71717a">findByIdAndUser</text>
+  <rect x="684" y="344" width="126" height="114" rx="10" fill="#121110" stroke="#423d37"/>
+  <text x="747" y="370" text-anchor="middle" class="mono" font-size="11" fill="#f07246">REPOSITORIES</text>
+  <text x="747" y="396" text-anchor="middle" class="sans" font-size="12" fill="#e5dfd6">UserRepository</text>
+  <text x="747" y="416" text-anchor="middle" class="sans" font-size="12" fill="#e5dfd6">ContactRepository</text>
+  <text x="747" y="440" text-anchor="middle" class="mono" font-size="10" fill="#766f66">findByIdAndUser</text>
 
   <!-- Global Exception Handler -->
-  <rect x="394" y="474" width="416" height="58" rx="10" fill="#09090b" stroke="#27272a"/>
-  <text x="412" y="497" class="sans" font-size="13" font-weight="600" fill="#e4e4e7">GlobalExceptionHandler &amp; Unified Identity</text>
-  <text x="412" y="517" class="mono" font-size="10.5" fill="#a1a1aa">email/phone uniqueness → 409 Conflict · page cap 100 · saveAndFlush</text>
+  <rect x="394" y="474" width="416" height="58" rx="10" fill="#121110" stroke="#292623"/>
+  <text x="412" y="497" class="sans" font-size="13" font-weight="600" fill="#e5dfd6">GlobalExceptionHandler &amp; Unified Identity</text>
+  <text x="412" y="517" class="mono" font-size="10.5" fill="#a49b8e">email/phone uniqueness → 409 Conflict · page cap 100 · saveAndFlush</text>
 
   <!-- Column 3: MySQL + Flyway -->
-  <rect x="900" y="216" width="324" height="320" rx="14" fill="#18181b" stroke="#14b8a6" stroke-width="1.5"/>
-  <rect x="900" y="216" width="324" height="44" rx="14" fill="#042f2e"/>
-  <rect x="900" y="246" width="324" height="14" fill="#042f2e"/>
-  <circle cx="924" cy="238" r="5" fill="#2dd4bf"/>
-  <text x="940" y="243" class="mono" font-size="12" font-weight="600" fill="#99f6e4">RELATIONAL SCHEMA</text>
+  <rect x="900" y="216" width="324" height="320" rx="14" fill="#1b1917" stroke="#d94e28" stroke-width="1.5"/>
+  <rect x="900" y="216" width="324" height="44" rx="14" fill="#370f06"/>
+  <rect x="900" y="246" width="324" height="14" fill="#370f06"/>
+  <circle cx="924" cy="238" r="5" fill="#f07246"/>
+  <text x="940" y="243" class="mono" font-size="12" font-weight="600" fill="#ffc9b0">RELATIONAL SCHEMA</text>
 
-  <text x="924" y="292" class="sans" font-size="19" font-weight="700" fill="#fafafa">MySQL 8 + Flyway</text>
-  <text x="924" y="314" class="mono" font-size="11.5" fill="#5eead4">InnoDB · ddl-auto=validate</text>
+  <text x="924" y="292" class="sans" font-size="19" font-weight="700" fill="#faf8f4">MySQL 8 + Flyway</text>
+  <text x="924" y="314" class="mono" font-size="11.5" fill="#fa9e78">InnoDB · ddl-auto=validate</text>
 
   <!-- ER Hierarchy -->
-  <rect x="924" y="336" width="276" height="38" rx="8" fill="#09090b" stroke="#3f3f46"/>
-  <text x="940" y="359" class="mono" font-size="12" fill="#fafafa">users</text>
-  <text x="1184" y="359" text-anchor="end" class="mono" font-size="10.5" fill="#71717a">1 : N owner</text>
+  <rect x="924" y="336" width="276" height="38" rx="8" fill="#121110" stroke="#423d37"/>
+  <text x="940" y="359" class="mono" font-size="12" fill="#faf8f4">users</text>
+  <text x="1184" y="359" text-anchor="end" class="mono" font-size="10.5" fill="#766f66">1 : N owner</text>
 
-  <line x1="1062" y1="374" x2="1062" y2="390" stroke="#2dd4bf" stroke-width="1.5"/>
+  <line x1="1062" y1="374" x2="1062" y2="390" stroke="#f07246" stroke-width="1.5"/>
 
-  <rect x="924" y="390" width="276" height="38" rx="8" fill="#09090b" stroke="#134e4a"/>
-  <text x="940" y="413" class="mono" font-size="12" fill="#99f6e4">contact</text>
-  <text x="1184" y="413" text-anchor="end" class="mono" font-size="10.5" fill="#5eead4">NOT NULL FK</text>
+  <rect x="924" y="390" width="276" height="38" rx="8" fill="#121110" stroke="#652212"/>
+  <text x="940" y="413" class="mono" font-size="12" fill="#ffc9b0">contact</text>
+  <text x="1184" y="413" text-anchor="end" class="mono" font-size="10.5" fill="#fa9e78">NOT NULL FK</text>
 
-  <line x1="1000" y1="428" x2="1000" y2="444" stroke="#2dd4bf" stroke-width="1.5"/>
-  <line x1="1124" y1="428" x2="1124" y2="444" stroke="#2dd4bf" stroke-width="1.5"/>
+  <line x1="1000" y1="428" x2="1000" y2="444" stroke="#f07246" stroke-width="1.5"/>
+  <line x1="1124" y1="428" x2="1124" y2="444" stroke="#f07246" stroke-width="1.5"/>
 
-  <rect x="924" y="444" width="132" height="34" rx="8" fill="#09090b" stroke="#3f3f46"/>
-  <text x="990" y="465" text-anchor="middle" class="mono" font-size="11.5" fill="#e4e4e7">email (1:N)</text>
+  <rect x="924" y="444" width="132" height="34" rx="8" fill="#121110" stroke="#423d37"/>
+  <text x="990" y="465" text-anchor="middle" class="mono" font-size="11.5" fill="#e5dfd6">email (1:N)</text>
 
-  <rect x="1068" y="444" width="132" height="34" rx="8" fill="#09090b" stroke="#3f3f46"/>
-  <text x="1134" y="465" text-anchor="middle" class="mono" font-size="11.5" fill="#e4e4e7">phone (1:N)</text>
+  <rect x="1068" y="444" width="132" height="34" rx="8" fill="#121110" stroke="#423d37"/>
+  <text x="1134" y="465" text-anchor="middle" class="mono" font-size="11.5" fill="#e5dfd6">phone (1:N)</text>
 
-  <rect x="924" y="490" width="276" height="32" rx="6" fill="#09090b" stroke="#27272a"/>
+  <rect x="924" y="490" width="276" height="32" rx="6" fill="#121110" stroke="#292623"/>
   <text x="1062" y="510" text-anchor="middle" class="mono" font-size="10.5" fill="#fde68a">V5–V6 preflight: SIGNAL SQLSTATE '45000'</text>
 
   <!-- Main Flow Arrows -->
-  <path d="M 304 376 L 362 376" stroke="#2dd4bf" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
-  <text x="333" y="366" text-anchor="middle" class="mono" font-size="10" fill="#a1a1aa">HTTPS</text>
-  <path d="M 836 376 L 894 376" stroke="#2dd4bf" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
-  <text x="865" y="366" text-anchor="middle" class="mono" font-size="10" fill="#a1a1aa">JPA</text>
+  <path d="M 304 376 L 362 376" stroke="#f07246" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <text x="333" y="366" text-anchor="middle" class="mono" font-size="10" fill="#a49b8e">HTTPS</text>
+  <path d="M 836 376 L 894 376" stroke="#f07246" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <text x="865" y="366" text-anchor="middle" class="mono" font-size="10" fill="#a49b8e">JPA</text>
 
   <!-- CI/CD Pipeline Banner -->
-  <rect x="56" y="592" width="1168" height="148" rx="14" fill="#18181b" stroke="#27272a" stroke-width="1.5"/>
-  <text x="84" y="626" class="mono" font-size="12" font-weight="600" fill="#2dd4bf" letter-spacing="1.5">QUALITY GATES &amp; CONTAINER DELIVERY (GITHUB ACTIONS)</text>
+  <rect x="56" y="592" width="1168" height="148" rx="14" fill="#1b1917" stroke="#292623" stroke-width="1.5"/>
+  <text x="84" y="626" class="mono" font-size="12" font-weight="600" fill="#f07246" letter-spacing="1.5">QUALITY GATES &amp; CONTAINER DELIVERY (GITHUB ACTIONS)</text>
 
   <g transform="translate(84, 646)">
-    <rect x="0" y="0" width="274" height="68" rx="10" fill="#09090b" stroke="#3f3f46"/>
-    <text x="16" y="28" class="mono" font-size="11" fill="#2dd4bf">01 · TEST SUITE</text>
-    <text x="16" y="50" class="sans" font-size="13" font-weight="600" fill="#fafafa">62 JUnit 5 · MockMvc · Mockito (H2)</text>
+    <rect x="0" y="0" width="274" height="68" rx="10" fill="#121110" stroke="#423d37"/>
+    <text x="16" y="28" class="mono" font-size="11" fill="#f07246">01 · TEST SUITE</text>
+    <text x="16" y="50" class="sans" font-size="13" font-weight="600" fill="#faf8f4">62 JUnit 5 · MockMvc · Mockito (H2)</text>
 
-    <path d="M 280 34 L 312 34" stroke="#2dd4bf" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M 280 34 L 312 34" stroke="#f07246" stroke-width="2" marker-end="url(#arrow)"/>
 
-    <rect x="318" y="0" width="234" height="68" rx="10" fill="#09090b" stroke="#3f3f46"/>
-    <text x="334" y="28" class="mono" font-size="11" fill="#2dd4bf">02 · STATIC ANALYSIS</text>
-    <text x="334" y="50" class="sans" font-size="13" font-weight="600" fill="#fafafa">SonarQube Quality Gate</text>
+    <rect x="318" y="0" width="234" height="68" rx="10" fill="#121110" stroke="#423d37"/>
+    <text x="334" y="28" class="mono" font-size="11" fill="#f07246">02 · STATIC ANALYSIS</text>
+    <text x="334" y="50" class="sans" font-size="13" font-weight="600" fill="#faf8f4">SonarQube Quality Gate</text>
 
-    <path d="M 558 34 L 590 34" stroke="#2dd4bf" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M 558 34 L 590 34" stroke="#f07246" stroke-width="2" marker-end="url(#arrow)"/>
 
-    <rect x="596" y="0" width="274" height="68" rx="10" fill="#09090b" stroke="#3f3f46"/>
-    <text x="612" y="28" class="mono" font-size="11" fill="#2dd4bf">03 · MULTI-STAGE IMAGES</text>
-    <text x="612" y="50" class="sans" font-size="13" font-weight="600" fill="#fafafa">Non-root Temurin 21 + Nginx</text>
+    <rect x="596" y="0" width="274" height="68" rx="10" fill="#121110" stroke="#423d37"/>
+    <text x="612" y="28" class="mono" font-size="11" fill="#f07246">03 · MULTI-STAGE IMAGES</text>
+    <text x="612" y="50" class="sans" font-size="13" font-weight="600" fill="#faf8f4">Non-root Temurin 21 + Nginx</text>
 
-    <path d="M 876 34 L 908 34" stroke="#2dd4bf" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M 876 34 L 908 34" stroke="#f07246" stroke-width="2" marker-end="url(#arrow)"/>
 
-    <rect x="914" y="0" width="198" height="68" rx="10" fill="#09090b" stroke="#134e4a"/>
-    <text x="930" y="28" class="mono" font-size="11" fill="#5eead4">04 · REGISTRY</text>
-    <text x="930" y="50" class="sans" font-size="13" font-weight="600" fill="#fafafa">GHCR (Buildx Cache)</text>
+    <rect x="914" y="0" width="198" height="68" rx="10" fill="#121110" stroke="#652212"/>
+    <text x="930" y="28" class="mono" font-size="11" fill="#fa9e78">04 · REGISTRY</text>
+    <text x="930" y="50" class="sans" font-size="13" font-weight="600" fill="#faf8f4">GHCR (Buildx Cache)</text>
   </g>
 </svg>

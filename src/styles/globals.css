@@ -5,18 +5,31 @@
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
 
-  /* Custom colors - Cyan/Teal Blend for Brand */
-  --color-brand-50: #f0fdfa;
-  --color-brand-100: #ccfbf1;
-  --color-brand-200: #99f6e4;
-  --color-brand-300: #5eead4;
-  --color-brand-400: #2dd4bf;
-  --color-brand-500: #14b8a6;
-  --color-brand-600: #0d9488;
-  --color-brand-700: #0f766e;
-  --color-brand-800: #115e59;
-  --color-brand-900: #134e4a;
-  --color-brand-950: #042f2e;
+  /* Crisp Gallery White (Light) + Warm Obsidian & Stone Neutrals (zero cream cast, zero cold blue-zinc) */
+  --color-zinc-50: #ffffff;
+  --color-zinc-100: #f4f3f1;
+  --color-zinc-200: #e5dfd6;
+  --color-zinc-300: #d1c9bc;
+  --color-zinc-400: #a49b8e;
+  --color-zinc-500: #766f66;
+  --color-zinc-600: #5a544c;
+  --color-zinc-700: #423d37;
+  --color-zinc-800: #292623;
+  --color-zinc-900: #1b1917;
+  --color-zinc-950: #121110;
+
+  /* Signature Brand Accent — Signal Vermilion / Burnt Terracotta */
+  --color-brand-50: #fff4ef;
+  --color-brand-100: #ffe5d8;
+  --color-brand-200: #ffc9b0;
+  --color-brand-300: #fa9e78;
+  --color-brand-400: #f07246;
+  --color-brand-500: #d94e28;
+  --color-brand-600: #bc3e1c;
+  --color-brand-700: #9b3114;
+  --color-brand-800: #7e2812;
+  --color-brand-900: #652212;
+  --color-brand-950: #370f06;
 }
 
 @source "../**/*.{js,ts,jsx,tsx,mdx}";
@@ -32,7 +45,7 @@ html {
 
 ::selection {
   background-color: var(--color-brand-200);
-  color: var(--color-brand-900);
+  color: var(--color-brand-950);
 }
 
 .dark ::selection {
@@ -41,27 +54,28 @@ html {
 }
 
 body {
-  background-color: #fafafa;
-  color: #09090b;
+  background-color: var(--color-zinc-50);
+  color: var(--color-zinc-950);
   font-family: var(--font-sans);
-  caret-color: var(--color-brand-500);
+  caret-color: var(--color-brand-600);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 .dark body {
-  background-color: #09090b;
-  color: #fafafa;
+  background-color: var(--color-zinc-950);
+  color: var(--color-zinc-50);
+  caret-color: var(--color-brand-400);
 }
 
 /* Themed browser scrollbars */
 html {
-  scrollbar-color: #d4d4d8 transparent;
+  scrollbar-color: var(--color-zinc-300) transparent;
   scrollbar-width: thin;
 }
 
 html.dark {
-  scrollbar-color: #3f3f46 transparent;
+  scrollbar-color: var(--color-zinc-700) transparent;
 }
 
 /* Custom utilities */
@@ -69,7 +83,7 @@ html.dark {
   text-wrap: balance;
 }
 
-/* Focus visible styles for better accessibility */
+/* Focus visible styles for accessibility */
 *:focus-visible {
   outline: 2px solid var(--color-brand-500);
   outline-offset: 2px;
@@ -88,19 +102,7 @@ html.dark {
   border-width: 0;
 }
 
-.sr-only.focus\:not-sr-only:focus,
-.sr-only.focus\:not-sr-only:active {
-  position: static;
-  width: auto;
-  height: auto;
-  padding: inherit;
-  margin: inherit;
-  overflow: visible;
-  clip: auto;
-  white-space: normal;
-}
-
-/* Improved heading styles */
+/* Headings */
 h1,
 h2,
 h3,
@@ -109,15 +111,15 @@ h5,
 h6 {
   font-family: var(--font-heading);
   font-weight: 700;
-  line-height: 1.15;
+  line-height: 1.14;
   letter-spacing: -0.025em;
 }
 
-/* Link styles for better accessibility */
+/* Links */
 a {
   text-decoration: none;
   text-underline-offset: 4px;
-  transition: color 0.2s ease;
+  transition: color 0.18s ease;
 }
 
 a:focus-visible {

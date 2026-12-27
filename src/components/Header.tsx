@@ -1,90 +1,36 @@
 "use client";
 
-import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
 import Link from "next/link";
-
-import { iconLibrary } from "@/resources/icons";
-import {
-  routes,
-  display,
-  person,
-  about,
-  blog,
-  work,
-  gallery,
-} from "@/resources";
-import { ThemeToggle } from "./ThemeToggle";
+import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
+import { about, blog, display, gallery, routes, work } from "@/resources";
+import { ThemeToggle } from "./ThemeToggle";
 
-type TimeDisplayProps = {
-  timeZone: string;
-  locale?: string;
-};
-
-const TimeDisplay: React.FC<TimeDisplayProps> = ({
-  timeZone,
-  locale = "en-GB",
-}) => {
-  const [currentTime, setCurrentTime] = useState("");
-
-  useEffect(() => {
-    const updateTime = () => {
-      const now = new Date();
-      const options: Intl.DateTimeFormatOptions = {
-        timeZone,
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-        hour12: false,
-      };
-      const timeString = new Intl.DateTimeFormat(locale, options).format(now);
-      setCurrentTime(timeString);
-    };
-
-    updateTime();
-    const intervalId = setInterval(updateTime, 1000);
-
-    return () => clearInterval(intervalId);
-  }, [timeZone, locale]);
-
-  return <>{currentTime}</>;
-};
-
-export default TimeDisplay;
-
-// NavButton component
-interface NavButtonProps {
+interface NavItemProps {
   href: string;
-  icon: string;
-  label?: string;
+  label: string;
   selected?: boolean;
 }
 
-const NavButton: React.FC<NavButtonProps> = ({
-  href,
-  icon,
-  label,
-  selected,
-}) => {
-  const IconComponent = iconLibrary[icon];
-
+const NavItem: React.FC<NavItemProps> = ({ href, label, selected }) => {
   return (
     <Link
       href={href}
-      aria-label={label || href}
       aria-current={selected ? "page" : undefined}
       className={cn(
-        "flex items-center gap-2 px-3 py-2 rounded-full text-sm font-medium transition-all focus:outline-none focus:ring-offset-2 focus:ring-offset-white dark:focus:ring-offset-zinc-900",
+        "relative inline-flex items-center justify-center min-h-[44px] px-2 sm:px-3 text-xs sm:text-sm font-medium transition-colors rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-50 dark:focus-visible:ring-offset-zinc-950 whitespace-nowrap",
         selected
-          ? "bg-zinc-950 dark:bg-zinc-100 text-white dark:text-zinc-950 shadow-xs"
-          : "text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800/80 hover:text-zinc-950 dark:hover:text-white",
+          ? "text-brand-600 dark:text-brand-400 font-semibold"
+          : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-50",
       )}
     >
-      {IconComponent && (
-        <IconComponent className="w-5 h-5" aria-hidden="true" />
+      <span>{label}</span>
+      {selected && (
+        <span
+          className="absolute inset-x-2 sm:inset-x-3 bottom-2 h-0.5 rounded-full bg-brand-600 dark:bg-brand-400"
+          aria-hidden="true"
+        />
       )}
-      {label && <span>{label}</span>}
     </Link>
   );
 };
@@ -93,117 +39,71 @@ export const Header = () => {
   const pathname = usePathname() ?? "";
 
   return (
-    <>
-      <header className="fixed top-4 left-0 right-0 w-full flex justify-center z-50 pointer-events-none">
-        <div className="pointer-events-auto">
-          <nav
-            className="flex items-center gap-1 p-1.5 bg-white/85 dark:bg-zinc-900/85 backdrop-blur-xl border border-zinc-200/90 dark:border-zinc-800 rounded-full shadow-md shadow-zinc-900/5 dark:shadow-black/40"
-            suppressHydrationWarning
-            aria-label="Main navigation"
-          >
-            {routes["/"] && (
-              <NavButton
-                href="/"
-                icon="home"
-                label="Home"
-                selected={pathname === "/"}
-              />
-            )}
+    <header className="sticky top-0 z-50 w-full bg-zinc-50/92 dark:bg-zinc-950/92 backdrop-blur-md border-b border-zinc-200/80 dark:border-zinc-800/80">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
+        {/* Wordmark */}
+        <Link
+          href="/"
+          aria-label="Muhammad Shahzeb — Home"
+          className="inline-flex items-baseline min-h-[44px] py-2 font-heading font-bold text-[15px] sm:text-[17px] tracking-tight text-zinc-950 dark:text-zinc-50 hover:text-brand-600 dark:hover:text-brand-400 transition-colors shrink-0"
+        >
+          <span>shahzebx</span>
+          <span className="text-brand-600 dark:text-brand-400 font-mono text-xs sm:text-sm font-semibold">
+            .dev
+          </span>
+        </Link>
 
-            <div
-              className="w-px h-6 bg-zinc-200 dark:bg-zinc-700"
-              aria-hidden="true"
+        {/* Clean editorial navigation */}
+        <nav
+          className="flex items-center gap-0 sm:gap-1 shrink-0"
+          suppressHydrationWarning
+          aria-label="Main navigation"
+        >
+          {routes["/work"] && (
+            <NavItem
+              href="/work"
+              label={work.label}
+              selected={pathname.startsWith("/work")}
             />
+          )}
 
-            {routes["/about"] && (
-              <>
-                <div className="hidden sm:block">
-                  <NavButton
-                    href="/about"
-                    icon="person"
-                    label={about.label}
-                    selected={pathname === "/about"}
-                  />
-                </div>
-                <div className="sm:hidden">
-                  <NavButton
-                    href="/about"
-                    icon="person"
-                    selected={pathname === "/about"}
-                  />
-                </div>
-              </>
-            )}
+          {routes["/about"] && (
+            <NavItem
+              href="/about"
+              label="About"
+              selected={pathname === "/about"}
+            />
+          )}
 
-            {routes["/work"] && (
-              <>
-                <div className="hidden sm:block">
-                  <NavButton
-                    href="/work"
-                    icon="grid"
-                    label={work.label}
-                    selected={pathname.startsWith("/work")}
-                  />
-                </div>
-                <div className="sm:hidden">
-                  <NavButton
-                    href="/work"
-                    icon="grid"
-                    selected={pathname.startsWith("/work")}
-                  />
-                </div>
-              </>
-            )}
+          {routes["/blog"] && (
+            <NavItem
+              href="/blog"
+              label={blog.label}
+              selected={pathname.startsWith("/blog")}
+            />
+          )}
 
-            {routes["/blog"] && (
-              <>
-                <div className="hidden sm:block">
-                  <NavButton
-                    href="/blog"
-                    icon="book"
-                    label={blog.label}
-                    selected={pathname.startsWith("/blog")}
-                  />
-                </div>
-                <div className="sm:hidden">
-                  <NavButton
-                    href="/blog"
-                    icon="book"
-                    selected={pathname.startsWith("/blog")}
-                  />
-                </div>
-              </>
-            )}
+          {routes["/gallery"] && (
+            <NavItem
+              href="/gallery"
+              label={gallery.label}
+              selected={pathname.startsWith("/gallery")}
+            />
+          )}
 
-            {routes["/gallery"] && (
-              <>
-                <div className="hidden sm:block">
-                  <NavButton
-                    href="/gallery"
-                    icon="gallery"
-                    label={gallery.label}
-                    selected={pathname.startsWith("/gallery")}
-                  />
-                </div>
-                <div className="sm:hidden">
-                  <NavButton
-                    href="/gallery"
-                    icon="gallery"
-                    selected={pathname.startsWith("/gallery")}
-                  />
-                </div>
-              </>
-            )}
+          <NavItem href="/#contact" label="Contact" />
 
-            {display.themeSwitcher && (
-              <>
-                <div className="w-px h-6 rounded-full bg-zinc-200 dark:bg-zinc-700" />
-                <ThemeToggle />
-              </>
-            )}
-          </nav>
-        </div>
-      </header>
-    </>
+          {display.themeSwitcher && (
+            <>
+              <div
+                className="w-px h-4 bg-zinc-200 dark:bg-zinc-800 mx-1 sm:mx-1.5"
+                aria-hidden="true"
+              />
+              <ThemeToggle />
+            </>
+          )}
+        </nav>
+      </div>
+    </header>
   );
 };

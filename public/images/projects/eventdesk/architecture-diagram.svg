@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" role="img" aria-label="EventDesk System Architecture Diagram">
   <defs>
     <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1" fill="#27272a" opacity="0.65"/>
+      <circle cx="2" cy="2" r="1" fill="#292623" opacity="0.65"/>
     </pattern>
     <radialGradient id="glow" cx="50%" cy="42%" r="55%">
-      <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.14"/>
-      <stop offset="100%" stop-color="#09090b" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#d94e28" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#121110" stop-opacity="0"/>
     </radialGradient>
     <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2dd4bf"/>
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#f07246"/>
     </marker>
     <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#71717a"/>
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#766f66"/>
     </marker>
     <style>
       .sans { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
@@ -20,152 +20,152 @@
   </defs>
 
   <!-- Background -->
-  <rect width="1280" height="800" fill="#09090b"/>
+  <rect width="1280" height="800" fill="#121110"/>
   <rect width="1280" height="800" fill="url(#dots)"/>
   <rect width="1280" height="800" fill="url(#glow)"/>
 
   <!-- Header -->
-  <text x="56" y="64" class="mono" font-size="13" fill="#2dd4bf" letter-spacing="2">SYSTEM ARCHITECTURE</text>
-  <text x="56" y="102" class="sans" font-size="30" font-weight="700" fill="#fafafa">EventDesk — Real-Time Event &amp; Ticketing Platform</text>
-  <text x="56" y="130" class="sans" font-size="15" fill="#a1a1aa">Concurrency-safe bookings · JWT rotation &amp; RBAC · WebSocket room sync · BullMQ async workers</text>
-  <line x1="56" y1="152" x2="1224" y2="152" stroke="#27272a" stroke-width="1"/>
+  <text x="56" y="64" class="mono" font-size="13" fill="#f07246" letter-spacing="2">SYSTEM ARCHITECTURE</text>
+  <text x="56" y="102" class="sans" font-size="30" font-weight="700" fill="#faf8f4">EventDesk — Real-Time Event &amp; Ticketing Platform</text>
+  <text x="56" y="130" class="sans" font-size="15" fill="#a49b8e">Concurrency-safe bookings · JWT rotation &amp; RBAC · WebSocket room sync · BullMQ async workers</text>
+  <line x1="56" y1="152" x2="1224" y2="152" stroke="#292623" stroke-width="1"/>
 
   <!-- Column 1: Client -->
-  <rect x="56" y="232" width="248" height="310" rx="14" fill="#18181b" stroke="#3f3f46" stroke-width="1.5"/>
-  <rect x="56" y="232" width="248" height="44" rx="14" fill="#27272a"/>
-  <rect x="56" y="262" width="248" height="14" fill="#27272a"/>
-  <circle cx="80" cy="254" r="5" fill="#2dd4bf"/>
-  <text x="96" y="259" class="mono" font-size="12" font-weight="600" fill="#e4e4e7">CLIENT LAYER</text>
+  <rect x="56" y="232" width="248" height="310" rx="14" fill="#1b1917" stroke="#423d37" stroke-width="1.5"/>
+  <rect x="56" y="232" width="248" height="44" rx="14" fill="#292623"/>
+  <rect x="56" y="262" width="248" height="14" fill="#292623"/>
+  <circle cx="80" cy="254" r="5" fill="#f07246"/>
+  <text x="96" y="259" class="mono" font-size="12" font-weight="600" fill="#e5dfd6">CLIENT LAYER</text>
 
-  <text x="78" y="308" class="sans" font-size="19" font-weight="700" fill="#fafafa">React 19 + Vite 8</text>
-  <text x="78" y="330" class="mono" font-size="12" fill="#2dd4bf">React Router 7 · SPA</text>
+  <text x="78" y="308" class="sans" font-size="19" font-weight="700" fill="#faf8f4">React 19 + Vite 8</text>
+  <text x="78" y="330" class="mono" font-size="12" fill="#f07246">React Router 7 · SPA</text>
 
-  <rect x="78" y="352" width="204" height="40" rx="8" fill="#09090b" stroke="#27272a"/>
+  <rect x="78" y="352" width="204" height="40" rx="8" fill="#121110" stroke="#292623"/>
   <text x="92" y="376" class="sans" font-size="12.5" fill="#d4d4d8">Role-guarded routes</text>
 
-  <rect x="78" y="402" width="204" height="46" rx="8" fill="#09090b" stroke="#27272a"/>
+  <rect x="78" y="402" width="204" height="46" rx="8" fill="#121110" stroke="#292623"/>
   <text x="92" y="423" class="sans" font-size="12.5" fill="#d4d4d8">Single-flight 401 refresh</text>
-  <text x="92" y="439" class="mono" font-size="11" fill="#71717a">deduped promise queue</text>
+  <text x="92" y="439" class="mono" font-size="11" fill="#766f66">deduped promise queue</text>
 
-  <rect x="78" y="458" width="204" height="46" rx="8" fill="#09090b" stroke="#134e4a"/>
-  <text x="92" y="479" class="sans" font-size="12.5" fill="#99f6e4">Socket.IO Client 4</text>
-  <text x="92" y="495" class="mono" font-size="11" fill="#5eead4">live tickets &amp; alerts</text>
+  <rect x="78" y="458" width="204" height="46" rx="8" fill="#121110" stroke="#652212"/>
+  <text x="92" y="479" class="sans" font-size="12.5" fill="#ffc9b0">Socket.IO Client 4</text>
+  <text x="92" y="495" class="mono" font-size="11" fill="#fa9e78">live tickets &amp; alerts</text>
 
   <!-- Column 2: API + Realtime -->
-  <rect x="404" y="192" width="380" height="270" rx="14" fill="#18181b" stroke="#14b8a6" stroke-width="1.5"/>
-  <rect x="404" y="192" width="380" height="44" rx="14" fill="#042f2e"/>
-  <rect x="404" y="222" width="380" height="14" fill="#042f2e"/>
-  <circle cx="428" cy="214" r="5" fill="#2dd4bf"/>
-  <text x="444" y="219" class="mono" font-size="12" font-weight="600" fill="#99f6e4">API LAYER · NODE.JS (ESM)</text>
+  <rect x="404" y="192" width="380" height="270" rx="14" fill="#1b1917" stroke="#d94e28" stroke-width="1.5"/>
+  <rect x="404" y="192" width="380" height="44" rx="14" fill="#370f06"/>
+  <rect x="404" y="222" width="380" height="14" fill="#370f06"/>
+  <circle cx="428" cy="214" r="5" fill="#f07246"/>
+  <text x="444" y="219" class="mono" font-size="12" font-weight="600" fill="#ffc9b0">API LAYER · NODE.JS (ESM)</text>
 
-  <text x="428" y="268" class="sans" font-size="20" font-weight="700" fill="#fafafa">Express 5 Modular REST API</text>
-  <text x="428" y="290" class="mono" font-size="12" fill="#a1a1aa">routes → controllers → Zod 4 → services</text>
+  <text x="428" y="268" class="sans" font-size="20" font-weight="700" fill="#faf8f4">Express 5 Modular REST API</text>
+  <text x="428" y="290" class="mono" font-size="12" fill="#a49b8e">routes → controllers → Zod 4 → services</text>
 
   <!-- Domain pills -->
-  <g font-size="11.5" class="mono" fill="#e4e4e7">
-    <rect x="428" y="308" width="76" height="28" rx="6" fill="#09090b" stroke="#3f3f46"/>
+  <g font-size="11.5" class="mono" fill="#e5dfd6">
+    <rect x="428" y="308" width="76" height="28" rx="6" fill="#121110" stroke="#423d37"/>
     <text x="466" y="326" text-anchor="middle">auth</text>
-    <rect x="514" y="308" width="76" height="28" rx="6" fill="#09090b" stroke="#3f3f46"/>
+    <rect x="514" y="308" width="76" height="28" rx="6" fill="#121110" stroke="#423d37"/>
     <text x="552" y="326" text-anchor="middle">users</text>
-    <rect x="600" y="308" width="76" height="28" rx="6" fill="#09090b" stroke="#3f3f46"/>
+    <rect x="600" y="308" width="76" height="28" rx="6" fill="#121110" stroke="#423d37"/>
     <text x="638" y="326" text-anchor="middle">events</text>
-    <rect x="686" y="308" width="76" height="28" rx="6" fill="#09090b" stroke="#14b8a6"/>
-    <text x="724" y="326" text-anchor="middle" fill="#5eead4">bookings</text>
+    <rect x="686" y="308" width="76" height="28" rx="6" fill="#121110" stroke="#d94e28"/>
+    <text x="724" y="326" text-anchor="middle" fill="#fa9e78">bookings</text>
 
-    <rect x="428" y="344" width="96" height="28" rx="6" fill="#09090b" stroke="#3f3f46"/>
+    <rect x="428" y="344" width="96" height="28" rx="6" fill="#121110" stroke="#423d37"/>
     <text x="476" y="362" text-anchor="middle">reviews</text>
-    <rect x="534" y="344" width="126" height="28" rx="6" fill="#09090b" stroke="#3f3f46"/>
+    <rect x="534" y="344" width="126" height="28" rx="6" fill="#121110" stroke="#423d37"/>
     <text x="597" y="362" text-anchor="middle">notifications</text>
-    <rect x="670" y="344" width="92" height="28" rx="6" fill="#09090b" stroke="#3f3f46"/>
+    <rect x="670" y="344" width="92" height="28" rx="6" fill="#121110" stroke="#423d37"/>
     <text x="716" y="362" text-anchor="middle">audit</text>
   </g>
 
-  <rect x="428" y="388" width="334" height="54" rx="8" fill="#09090b" stroke="#27272a"/>
-  <text x="442" y="410" class="sans" font-size="12.5" font-weight="600" fill="#e4e4e7">Auth, RBAC &amp; Error Pipeline</text>
-  <text x="442" y="429" class="mono" font-size="11" fill="#a1a1aa">15m JWT · SHA-256 7d refresh rotation · AppError</text>
+  <rect x="428" y="388" width="334" height="54" rx="8" fill="#121110" stroke="#292623"/>
+  <text x="442" y="410" class="sans" font-size="12.5" font-weight="600" fill="#e5dfd6">Auth, RBAC &amp; Error Pipeline</text>
+  <text x="442" y="429" class="mono" font-size="11" fill="#a49b8e">15m JWT · SHA-256 7d refresh rotation · AppError</text>
 
   <!-- Realtime Box -->
-  <rect x="404" y="486" width="380" height="148" rx="14" fill="#18181b" stroke="#3f3f46" stroke-width="1.5"/>
-  <rect x="404" y="486" width="380" height="40" rx="14" fill="#27272a"/>
-  <rect x="404" y="512" width="380" height="14" fill="#27272a"/>
-  <circle cx="428" cy="506" r="5" fill="#2dd4bf"/>
-  <text x="444" y="511" class="mono" font-size="12" font-weight="600" fill="#e4e4e7">REAL-TIME LAYER</text>
+  <rect x="404" y="486" width="380" height="148" rx="14" fill="#1b1917" stroke="#423d37" stroke-width="1.5"/>
+  <rect x="404" y="486" width="380" height="40" rx="14" fill="#292623"/>
+  <rect x="404" y="512" width="380" height="14" fill="#292623"/>
+  <circle cx="428" cy="506" r="5" fill="#f07246"/>
+  <text x="444" y="511" class="mono" font-size="12" font-weight="600" fill="#e5dfd6">REAL-TIME LAYER</text>
 
-  <text x="428" y="556" class="sans" font-size="18" font-weight="700" fill="#fafafa">Socket.IO 4 Server</text>
-  <rect x="428" y="572" width="160" height="44" rx="8" fill="#09090b" stroke="#134e4a"/>
-  <text x="442" y="591" class="mono" font-size="11.5" fill="#5eead4">event:&lt;id&gt;</text>
-  <text x="442" y="607" class="sans" font-size="11" fill="#a1a1aa">guest · tickets:updated</text>
+  <text x="428" y="556" class="sans" font-size="18" font-weight="700" fill="#faf8f4">Socket.IO 4 Server</text>
+  <rect x="428" y="572" width="160" height="44" rx="8" fill="#121110" stroke="#652212"/>
+  <text x="442" y="591" class="mono" font-size="11.5" fill="#fa9e78">event:&lt;id&gt;</text>
+  <text x="442" y="607" class="sans" font-size="11" fill="#a49b8e">guest · tickets:updated</text>
 
-  <rect x="602" y="572" width="160" height="44" rx="8" fill="#09090b" stroke="#134e4a"/>
-  <text x="616" y="591" class="mono" font-size="11.5" fill="#5eead4">user:&lt;id&gt;</text>
-  <text x="616" y="607" class="sans" font-size="11" fill="#a1a1aa">JWT · notification:new</text>
+  <rect x="602" y="572" width="160" height="44" rx="8" fill="#121110" stroke="#652212"/>
+  <text x="616" y="591" class="mono" font-size="11.5" fill="#fa9e78">user:&lt;id&gt;</text>
+  <text x="616" y="607" class="sans" font-size="11" fill="#a49b8e">JWT · notification:new</text>
 
   <!-- Column 3: Data & Queue -->
-  <rect x="884" y="192" width="340" height="222" rx="14" fill="#18181b" stroke="#14b8a6" stroke-width="1.5"/>
-  <rect x="884" y="192" width="340" height="44" rx="14" fill="#042f2e"/>
-  <rect x="884" y="222" width="340" height="14" fill="#042f2e"/>
-  <circle cx="908" cy="214" r="5" fill="#2dd4bf"/>
-  <text x="924" y="219" class="mono" font-size="12" font-weight="600" fill="#99f6e4">DATA STORE</text>
+  <rect x="884" y="192" width="340" height="222" rx="14" fill="#1b1917" stroke="#d94e28" stroke-width="1.5"/>
+  <rect x="884" y="192" width="340" height="44" rx="14" fill="#370f06"/>
+  <rect x="884" y="222" width="340" height="14" fill="#370f06"/>
+  <circle cx="908" cy="214" r="5" fill="#f07246"/>
+  <text x="924" y="219" class="mono" font-size="12" font-weight="600" fill="#ffc9b0">DATA STORE</text>
 
-  <text x="908" y="268" class="sans" font-size="19" font-weight="700" fill="#fafafa">PostgreSQL + Prisma 7</text>
-  <text x="908" y="290" class="mono" font-size="11.5" fill="#a1a1aa">@prisma/adapter-pg · pg driver</text>
+  <text x="908" y="268" class="sans" font-size="19" font-weight="700" fill="#faf8f4">PostgreSQL + Prisma 7</text>
+  <text x="908" y="290" class="mono" font-size="11.5" fill="#a49b8e">@prisma/adapter-pg · pg driver</text>
 
-  <rect x="908" y="306" width="292" height="44" rx="8" fill="#09090b" stroke="#134e4a"/>
-  <text x="922" y="325" class="sans" font-size="12" font-weight="600" fill="#99f6e4">$transaction Row-Locked Updates</text>
-  <text x="922" y="341" class="mono" font-size="10.5" fill="#5eead4">availableTickets &gt;= qty · 409 on race</text>
+  <rect x="908" y="306" width="292" height="44" rx="8" fill="#121110" stroke="#652212"/>
+  <text x="922" y="325" class="sans" font-size="12" font-weight="600" fill="#ffc9b0">$transaction Row-Locked Updates</text>
+  <text x="922" y="341" class="mono" font-size="10.5" fill="#fa9e78">availableTickets &gt;= qty · 409 on race</text>
 
-  <rect x="908" y="358" width="292" height="40" rx="8" fill="#09090b" stroke="#27272a"/>
+  <rect x="908" y="358" width="292" height="40" rx="8" fill="#121110" stroke="#292623"/>
   <text x="922" y="376" class="sans" font-size="11.5" fill="#d4d4d8">7 tables · composite idx · soft deletes</text>
-  <text x="922" y="391" class="mono" font-size="10.5" fill="#71717a">User · Event · Booking · AuditLog (JSONB)</text>
+  <text x="922" y="391" class="mono" font-size="10.5" fill="#766f66">User · Event · Booking · AuditLog (JSONB)</text>
 
   <!-- Redis / BullMQ Box -->
-  <rect x="884" y="438" width="340" height="196" rx="14" fill="#18181b" stroke="#3f3f46" stroke-width="1.5"/>
-  <rect x="884" y="438" width="340" height="40" rx="14" fill="#27272a"/>
-  <rect x="884" y="464" width="340" height="14" fill="#27272a"/>
+  <rect x="884" y="438" width="340" height="196" rx="14" fill="#1b1917" stroke="#423d37" stroke-width="1.5"/>
+  <rect x="884" y="438" width="340" height="40" rx="14" fill="#292623"/>
+  <rect x="884" y="464" width="340" height="14" fill="#292623"/>
   <circle cx="908" cy="458" r="5" fill="#f59e0b"/>
   <text x="924" y="463" class="mono" font-size="12" font-weight="600" fill="#fde68a">ASYNC JOBS &amp; SCHEDULER</text>
 
-  <text x="908" y="508" class="sans" font-size="19" font-weight="700" fill="#fafafa">Redis + BullMQ 6</text>
-  <rect x="908" y="524" width="292" height="44" rx="8" fill="#09090b" stroke="#27272a"/>
+  <text x="908" y="508" class="sans" font-size="19" font-weight="700" fill="#faf8f4">Redis + BullMQ 6</text>
+  <rect x="908" y="524" width="292" height="44" rx="8" fill="#121110" stroke="#292623"/>
   <text x="922" y="543" class="mono" font-size="11.5" fill="#fde68a">notifications queue</text>
-  <text x="922" y="559" class="sans" font-size="11" fill="#a1a1aa">3x exponential backoff fan-out</text>
+  <text x="922" y="559" class="sans" font-size="11" fill="#a49b8e">3x exponential backoff fan-out</text>
 
-  <rect x="908" y="576" width="292" height="44" rx="8" fill="#09090b" stroke="#27272a"/>
+  <rect x="908" y="576" width="292" height="44" rx="8" fill="#121110" stroke="#292623"/>
   <text x="922" y="595" class="mono" font-size="11.5" fill="#fde68a">events-maintenance crons</text>
-  <text x="922" y="611" class="mono" font-size="10.5" fill="#a1a1aa">*/15 reminders · */5 auto-complete</text>
+  <text x="922" y="611" class="mono" font-size="10.5" fill="#a49b8e">*/15 reminders · */5 auto-complete</text>
 
   <!-- Arrows -->
-  <path d="M 304 344 L 398 344" stroke="#2dd4bf" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
-  <text x="351" y="334" text-anchor="middle" class="mono" font-size="10.5" fill="#a1a1aa">REST / JWT</text>
+  <path d="M 304 344 L 398 344" stroke="#f07246" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <text x="351" y="334" text-anchor="middle" class="mono" font-size="10.5" fill="#a49b8e">REST / JWT</text>
 
-  <path d="M 304 481 L 348 481 L 348 560 L 398 560" stroke="#2dd4bf" stroke-width="2" fill="none" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
-  <text x="351" y="582" text-anchor="middle" class="mono" font-size="10.5" fill="#5eead4">WS</text>
+  <path d="M 304 481 L 348 481 L 348 560 L 398 560" stroke="#f07246" stroke-width="2" fill="none" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text x="351" y="582" text-anchor="middle" class="mono" font-size="10.5" fill="#fa9e78">WS</text>
 
-  <path d="M 784 304 L 878 304" stroke="#2dd4bf" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
-  <text x="831" y="294" text-anchor="middle" class="mono" font-size="10.5" fill="#a1a1aa">Prisma TX</text>
+  <path d="M 784 304 L 878 304" stroke="#f07246" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <text x="831" y="294" text-anchor="middle" class="mono" font-size="10.5" fill="#a49b8e">Prisma TX</text>
 
-  <path d="M 784 416 L 832 416 L 832 510 L 878 510" stroke="#71717a" stroke-width="2" stroke-dasharray="5 4" fill="none" marker-end="url(#arrow-muted)"/>
-  <text x="834" y="405" text-anchor="middle" class="mono" font-size="10" fill="#a1a1aa">post-commit</text>
+  <path d="M 784 416 L 832 416 L 832 510 L 878 510" stroke="#766f66" stroke-width="2" stroke-dasharray="5 4" fill="none" marker-end="url(#arrow-muted)"/>
+  <text x="834" y="405" text-anchor="middle" class="mono" font-size="10" fill="#a49b8e">post-commit</text>
 
-  <path d="M 594 462 L 594 480" stroke="#2dd4bf" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 594 462 L 594 480" stroke="#f07246" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
 
-  <path d="M 884 560 L 790 560" stroke="#71717a" stroke-width="2" stroke-dasharray="5 4" fill="none" marker-end="url(#arrow-muted)"/>
-  <text x="834" y="549" text-anchor="middle" class="mono" font-size="10" fill="#a1a1aa">fan-out</text>
+  <path d="M 884 560 L 790 560" stroke="#766f66" stroke-width="2" stroke-dasharray="5 4" fill="none" marker-end="url(#arrow-muted)"/>
+  <text x="834" y="549" text-anchor="middle" class="mono" font-size="10" fill="#a49b8e">fan-out</text>
 
   <!-- Bottom Guarantee Bar -->
-  <rect x="56" y="676" width="1168" height="72" rx="12" fill="#18181b" stroke="#27272a"/>
+  <rect x="56" y="676" width="1168" height="72" rx="12" fill="#1b1917" stroke="#292623"/>
   <g transform="translate(82, 704)">
-    <text x="0" y="0" class="mono" font-size="11" fill="#2dd4bf" letter-spacing="1.2">KEY GUARANTEE 01</text>
-    <text x="0" y="22" class="sans" font-size="13.5" font-weight="600" fill="#e4e4e7">No overselling or duplicate refunds</text>
+    <text x="0" y="0" class="mono" font-size="11" fill="#f07246" letter-spacing="1.2">KEY GUARANTEE 01</text>
+    <text x="0" y="22" class="sans" font-size="13.5" font-weight="600" fill="#e5dfd6">No overselling or duplicate refunds</text>
   </g>
-  <line x1="398" y1="694" x2="398" y2="732" stroke="#27272a"/>
+  <line x1="398" y1="694" x2="398" y2="732" stroke="#292623"/>
   <g transform="translate(424, 704)">
-    <text x="0" y="0" class="mono" font-size="11" fill="#2dd4bf" letter-spacing="1.2">KEY GUARANTEE 02</text>
-    <text x="0" y="22" class="sans" font-size="13.5" font-weight="600" fill="#e4e4e7">Commit DB before queue &amp; socket emit</text>
+    <text x="0" y="0" class="mono" font-size="11" fill="#f07246" letter-spacing="1.2">KEY GUARANTEE 02</text>
+    <text x="0" y="22" class="sans" font-size="13.5" font-weight="600" fill="#e5dfd6">Commit DB before queue &amp; socket emit</text>
   </g>
-  <line x1="774" y1="694" x2="774" y2="732" stroke="#27272a"/>
+  <line x1="774" y1="694" x2="774" y2="732" stroke="#292623"/>
   <g transform="translate(800, 704)">
-    <text x="0" y="0" class="mono" font-size="11" fill="#2dd4bf" letter-spacing="1.2">KEY GUARANTEE 03</text>
-    <text x="0" y="22" class="sans" font-size="13.5" font-weight="600" fill="#e4e4e7">Transactional JSONB audit trail &amp; RBAC</text>
+    <text x="0" y="0" class="mono" font-size="11" fill="#f07246" letter-spacing="1.2">KEY GUARANTEE 03</text>
+    <text x="0" y="22" class="sans" font-size="13.5" font-weight="600" fill="#e5dfd6">Transactional JSONB audit trail &amp; RBAC</text>
   </g>
 </svg>

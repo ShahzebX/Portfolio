@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" role="img" aria-label="Case Management System Architecture Diagram">
   <defs>
     <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="2" cy="2" r="1" fill="#27272a" opacity="0.65"/>
+      <circle cx="2" cy="2" r="1" fill="#292623" opacity="0.65"/>
     </pattern>
     <radialGradient id="glow" cx="50%" cy="40%" r="55%">
-      <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.14"/>
-      <stop offset="100%" stop-color="#09090b" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#d94e28" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#121110" stop-opacity="0"/>
     </radialGradient>
     <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2dd4bf"/>
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#f07246"/>
     </marker>
     <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#71717a"/>
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#766f66"/>
     </marker>
     <style>
       .sans { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
@@ -19,135 +19,135 @@
     </style>
   </defs>
 
-  <rect width="1280" height="800" fill="#09090b"/>
+  <rect width="1280" height="800" fill="#121110"/>
   <rect width="1280" height="800" fill="url(#dots)"/>
   <rect width="1280" height="800" fill="url(#glow)"/>
 
   <!-- Header -->
-  <text x="56" y="64" class="mono" font-size="13" fill="#2dd4bf" letter-spacing="2">SYSTEM ARCHITECTURE</text>
-  <text x="56" y="102" class="sans" font-size="30" font-weight="700" fill="#fafafa">Case Management &amp; Tracking System</text>
-  <text x="56" y="130" class="sans" font-size="15" fill="#a1a1aa">National Assembly of Pakistan · Containerized MERN behind same-origin Nginx with Azure CI/CD</text>
-  <line x1="56" y1="152" x2="1224" y2="152" stroke="#27272a" stroke-width="1"/>
+  <text x="56" y="64" class="mono" font-size="13" fill="#f07246" letter-spacing="2">SYSTEM ARCHITECTURE</text>
+  <text x="56" y="102" class="sans" font-size="30" font-weight="700" fill="#faf8f4">Case Management &amp; Tracking System</text>
+  <text x="56" y="130" class="sans" font-size="15" fill="#a49b8e">National Assembly of Pakistan · Containerized MERN behind same-origin Nginx with Azure CI/CD</text>
+  <line x1="56" y1="152" x2="1224" y2="152" stroke="#292623" stroke-width="1"/>
 
   <!-- Column 1: Client -->
-  <rect x="56" y="232" width="236" height="288" rx="14" fill="#18181b" stroke="#3f3f46" stroke-width="1.5"/>
-  <rect x="56" y="232" width="236" height="44" rx="14" fill="#27272a"/>
-  <rect x="56" y="262" width="236" height="14" fill="#27272a"/>
-  <circle cx="80" cy="254" r="5" fill="#2dd4bf"/>
-  <text x="96" y="259" class="mono" font-size="12" font-weight="600" fill="#e4e4e7">BROWSER SPA</text>
+  <rect x="56" y="232" width="236" height="288" rx="14" fill="#1b1917" stroke="#423d37" stroke-width="1.5"/>
+  <rect x="56" y="232" width="236" height="44" rx="14" fill="#292623"/>
+  <rect x="56" y="262" width="236" height="14" fill="#292623"/>
+  <circle cx="80" cy="254" r="5" fill="#f07246"/>
+  <text x="96" y="259" class="mono" font-size="12" font-weight="600" fill="#e5dfd6">BROWSER SPA</text>
 
-  <text x="78" y="308" class="sans" font-size="19" font-weight="700" fill="#fafafa">React 19 + Vite 7</text>
-  <text x="78" y="330" class="mono" font-size="11.5" fill="#2dd4bf">Tailwind 4 · Radix UI</text>
+  <text x="78" y="308" class="sans" font-size="19" font-weight="700" fill="#faf8f4">React 19 + Vite 7</text>
+  <text x="78" y="330" class="mono" font-size="11.5" fill="#f07246">Tailwind 4 · Radix UI</text>
 
-  <rect x="78" y="352" width="192" height="42" rx="8" fill="#09090b" stroke="#27272a"/>
+  <rect x="78" y="352" width="192" height="42" rx="8" fill="#121110" stroke="#292623"/>
   <text x="92" y="371" class="sans" font-size="12" fill="#d4d4d8">AuthContext &amp; Guards</text>
-  <text x="92" y="386" class="mono" font-size="10.5" fill="#71717a">read-only vs read-write</text>
+  <text x="92" y="386" class="mono" font-size="10.5" fill="#766f66">read-only vs read-write</text>
 
-  <rect x="78" y="404" width="192" height="42" rx="8" fill="#09090b" stroke="#27272a"/>
+  <rect x="78" y="404" width="192" height="42" rx="8" fill="#121110" stroke="#292623"/>
   <text x="92" y="423" class="sans" font-size="12" fill="#d4d4d8">Hearing Calendar</text>
-  <text x="92" y="438" class="mono" font-size="10.5" fill="#71717a">local-date range filters</text>
+  <text x="92" y="438" class="mono" font-size="10.5" fill="#766f66">local-date range filters</text>
 
-  <rect x="78" y="456" width="192" height="42" rx="8" fill="#09090b" stroke="#27272a"/>
+  <rect x="78" y="456" width="192" height="42" rx="8" fill="#121110" stroke="#292623"/>
   <text x="92" y="475" class="sans" font-size="12" fill="#d4d4d8">Printable Legal Reports</text>
-  <text x="92" y="490" class="mono" font-size="10.5" fill="#71717a">Axios · Sonner</text>
+  <text x="92" y="490" class="mono" font-size="10.5" fill="#766f66">Axios · Sonner</text>
 
   <!-- Column 2: Nginx Container -->
-  <rect x="352" y="216" width="212" height="320" rx="14" fill="#18181b" stroke="#14b8a6" stroke-width="1.5"/>
-  <rect x="352" y="216" width="212" height="44" rx="14" fill="#042f2e"/>
-  <rect x="352" y="246" width="212" height="14" fill="#042f2e"/>
-  <circle cx="376" cy="238" r="5" fill="#2dd4bf"/>
-  <text x="392" y="243" class="mono" font-size="12" font-weight="600" fill="#99f6e4">EDGE PROXY</text>
+  <rect x="352" y="216" width="212" height="320" rx="14" fill="#1b1917" stroke="#d94e28" stroke-width="1.5"/>
+  <rect x="352" y="216" width="212" height="44" rx="14" fill="#370f06"/>
+  <rect x="352" y="246" width="212" height="14" fill="#370f06"/>
+  <circle cx="376" cy="238" r="5" fill="#f07246"/>
+  <text x="392" y="243" class="mono" font-size="12" font-weight="600" fill="#ffc9b0">EDGE PROXY</text>
 
-  <text x="374" y="294" class="sans" font-size="19" font-weight="700" fill="#fafafa">Nginx Alpine</text>
-  <text x="374" y="316" class="mono" font-size="11" fill="#5eead4">same-origin · envsubst</text>
+  <text x="374" y="294" class="sans" font-size="19" font-weight="700" fill="#faf8f4">Nginx Alpine</text>
+  <text x="374" y="316" class="mono" font-size="11" fill="#fa9e78">same-origin · envsubst</text>
 
-  <rect x="374" y="338" width="168" height="38" rx="8" fill="#09090b" stroke="#27272a"/>
+  <rect x="374" y="338" width="168" height="38" rx="8" fill="#121110" stroke="#292623"/>
   <text x="388" y="361" class="mono" font-size="11.5" fill="#d4d4d8">/* → SPA try_files</text>
 
-  <rect x="374" y="384" width="168" height="38" rx="8" fill="#09090b" stroke="#134e4a"/>
-  <text x="388" y="407" class="mono" font-size="11.5" fill="#5eead4">/api/* → Express</text>
+  <rect x="374" y="384" width="168" height="38" rx="8" fill="#121110" stroke="#652212"/>
+  <text x="388" y="407" class="mono" font-size="11.5" fill="#fa9e78">/api/* → Express</text>
 
-  <rect x="374" y="430" width="168" height="38" rx="8" fill="#09090b" stroke="#134e4a"/>
-  <text x="388" y="453" class="mono" font-size="11.5" fill="#5eead4">/uploads/* → files</text>
+  <rect x="374" y="430" width="168" height="38" rx="8" fill="#121110" stroke="#652212"/>
+  <text x="388" y="453" class="mono" font-size="11.5" fill="#fa9e78">/uploads/* → files</text>
 
-  <rect x="374" y="476" width="168" height="38" rx="8" fill="#09090b" stroke="#27272a"/>
+  <rect x="374" y="476" width="168" height="38" rx="8" fill="#121110" stroke="#292623"/>
   <text x="388" y="499" class="mono" font-size="11.5" fill="#d4d4d8">/health → readiness</text>
 
   <!-- Column 3: Express Container -->
-  <rect x="624" y="216" width="256" height="320" rx="14" fill="#18181b" stroke="#14b8a6" stroke-width="1.5"/>
-  <rect x="624" y="216" width="256" height="44" rx="14" fill="#042f2e"/>
-  <rect x="624" y="246" width="256" height="14" fill="#042f2e"/>
-  <circle cx="648" cy="238" r="5" fill="#2dd4bf"/>
-  <text x="664" y="243" class="mono" font-size="12" font-weight="600" fill="#99f6e4">INTERNAL API</text>
+  <rect x="624" y="216" width="256" height="320" rx="14" fill="#1b1917" stroke="#d94e28" stroke-width="1.5"/>
+  <rect x="624" y="216" width="256" height="44" rx="14" fill="#370f06"/>
+  <rect x="624" y="246" width="256" height="14" fill="#370f06"/>
+  <circle cx="648" cy="238" r="5" fill="#f07246"/>
+  <text x="664" y="243" class="mono" font-size="12" font-weight="600" fill="#ffc9b0">INTERNAL API</text>
 
-  <text x="646" y="294" class="sans" font-size="19" font-weight="700" fill="#fafafa">Express 5 (Node 22)</text>
-  <text x="646" y="316" class="mono" font-size="11" fill="#a1a1aa">Alpine container · CORS list</text>
+  <text x="646" y="294" class="sans" font-size="19" font-weight="700" fill="#faf8f4">Express 5 (Node 22)</text>
+  <text x="646" y="316" class="mono" font-size="11" fill="#a49b8e">Alpine container · CORS list</text>
 
-  <rect x="646" y="338" width="212" height="50" rx="8" fill="#09090b" stroke="#27272a"/>
-  <text x="660" y="359" class="mono" font-size="11.5" fill="#e4e4e7">/api/summary/counts</text>
-  <text x="660" y="376" class="sans" font-size="11" fill="#a1a1aa">12 parallel Promise.all queries</text>
+  <rect x="646" y="338" width="212" height="50" rx="8" fill="#121110" stroke="#292623"/>
+  <text x="660" y="359" class="mono" font-size="11.5" fill="#e5dfd6">/api/summary/counts</text>
+  <text x="660" y="376" class="sans" font-size="11" fill="#a49b8e">12 parallel Promise.all queries</text>
 
-  <rect x="646" y="398" width="212" height="50" rx="8" fill="#09090b" stroke="#27272a"/>
-  <text x="660" y="419" class="mono" font-size="11.5" fill="#e4e4e7">Multer 2 upload.fields</text>
-  <text x="660" y="436" class="sans" font-size="11" fill="#a1a1aa">MIME allowlist · 10 MB cap</text>
+  <rect x="646" y="398" width="212" height="50" rx="8" fill="#121110" stroke="#292623"/>
+  <text x="660" y="419" class="mono" font-size="11.5" fill="#e5dfd6">Multer 2 upload.fields</text>
+  <text x="660" y="436" class="sans" font-size="11" fill="#a49b8e">MIME allowlist · 10 MB cap</text>
 
-  <rect x="646" y="458" width="212" height="50" rx="8" fill="#09090b" stroke="#27272a"/>
-  <text x="660" y="479" class="mono" font-size="11.5" fill="#e4e4e7">bcryptjs + Bootstrap</text>
-  <text x="660" y="496" class="sans" font-size="11" fill="#a1a1aa">cost-12 hooks · idempotent seed</text>
+  <rect x="646" y="458" width="212" height="50" rx="8" fill="#121110" stroke="#292623"/>
+  <text x="660" y="479" class="mono" font-size="11.5" fill="#e5dfd6">bcryptjs + Bootstrap</text>
+  <text x="660" y="496" class="sans" font-size="11" fill="#a49b8e">cost-12 hooks · idempotent seed</text>
 
   <!-- Column 4: Storage -->
-  <rect x="940" y="216" width="284" height="176" rx="14" fill="#18181b" stroke="#14b8a6" stroke-width="1.5"/>
-  <rect x="940" y="216" width="284" height="40" rx="14" fill="#042f2e"/>
-  <rect x="940" y="242" width="284" height="14" fill="#042f2e"/>
-  <circle cx="964" cy="236" r="5" fill="#2dd4bf"/>
-  <text x="980" y="241" class="mono" font-size="12" font-weight="600" fill="#99f6e4">DATABASE</text>
+  <rect x="940" y="216" width="284" height="176" rx="14" fill="#1b1917" stroke="#d94e28" stroke-width="1.5"/>
+  <rect x="940" y="216" width="284" height="40" rx="14" fill="#370f06"/>
+  <rect x="940" y="242" width="284" height="14" fill="#370f06"/>
+  <circle cx="964" cy="236" r="5" fill="#f07246"/>
+  <text x="980" y="241" class="mono" font-size="12" font-weight="600" fill="#ffc9b0">DATABASE</text>
 
-  <text x="962" y="286" class="sans" font-size="18" font-weight="700" fill="#fafafa">MongoDB 7 / Atlas</text>
-  <text x="962" y="307" class="mono" font-size="11" fill="#5eead4">Mongoose 8 · 10 collections</text>
+  <text x="962" y="286" class="sans" font-size="18" font-weight="700" fill="#faf8f4">MongoDB 7 / Atlas</text>
+  <text x="962" y="307" class="mono" font-size="11" fill="#fa9e78">Mongoose 8 · 10 collections</text>
   <text x="962" y="330" class="sans" font-size="11.5" fill="#d4d4d8">Case · Court · Bench · Judge · Status</text>
   <text x="962" y="348" class="sans" font-size="11.5" fill="#d4d4d8">Location · Dept · Designation · User</text>
-  <text x="962" y="370" class="mono" font-size="10.5" fill="#71717a">ObjectId refs + $unwind/$count agg</text>
+  <text x="962" y="370" class="mono" font-size="10.5" fill="#766f66">ObjectId refs + $unwind/$count agg</text>
 
-  <rect x="940" y="416" width="284" height="120" rx="14" fill="#18181b" stroke="#3f3f46" stroke-width="1.5"/>
-  <rect x="940" y="416" width="284" height="36" rx="14" fill="#27272a"/>
-  <rect x="940" y="438" width="284" height="14" fill="#27272a"/>
+  <rect x="940" y="416" width="284" height="120" rx="14" fill="#1b1917" stroke="#423d37" stroke-width="1.5"/>
+  <rect x="940" y="416" width="284" height="36" rx="14" fill="#292623"/>
+  <rect x="940" y="438" width="284" height="14" fill="#292623"/>
   <circle cx="964" cy="434" r="5" fill="#f59e0b"/>
   <text x="980" y="439" class="mono" font-size="11.5" font-weight="600" fill="#fde68a">PERSISTENT FILES</text>
-  <text x="962" y="482" class="sans" font-size="16" font-weight="700" fill="#fafafa">Azure Files / Docker Mount</text>
-  <text x="962" y="504" class="sans" font-size="11.5" fill="#a1a1aa">Entrypoint seeds empty volume</text>
-  <text x="962" y="520" class="mono" font-size="10.5" fill="#71717a">survives scale-to-zero restarts</text>
+  <text x="962" y="482" class="sans" font-size="16" font-weight="700" fill="#faf8f4">Azure Files / Docker Mount</text>
+  <text x="962" y="504" class="sans" font-size="11.5" fill="#a49b8e">Entrypoint seeds empty volume</text>
+  <text x="962" y="520" class="mono" font-size="10.5" fill="#766f66">survives scale-to-zero restarts</text>
 
   <!-- Arrows -->
-  <path d="M 292 376 L 346 376" stroke="#2dd4bf" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
-  <path d="M 564 376 L 618 376" stroke="#2dd4bf" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
-  <path d="M 880 304 L 934 304" stroke="#2dd4bf" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
-  <path d="M 880 476 L 934 476" stroke="#71717a" stroke-width="2" stroke-dasharray="5 4" fill="none" marker-end="url(#arrow-muted)"/>
+  <path d="M 292 376 L 346 376" stroke="#f07246" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 564 376 L 618 376" stroke="#f07246" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 880 304 L 934 304" stroke="#f07246" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <path d="M 880 476 L 934 476" stroke="#766f66" stroke-width="2" stroke-dasharray="5 4" fill="none" marker-end="url(#arrow-muted)"/>
 
   <!-- CI/CD Pipeline Banner -->
-  <rect x="56" y="592" width="1168" height="148" rx="14" fill="#18181b" stroke="#27272a" stroke-width="1.5"/>
-  <text x="84" y="626" class="mono" font-size="12" font-weight="600" fill="#2dd4bf" letter-spacing="1.5">AUTOMATED CI/CD PIPELINE (GITHUB ACTIONS)</text>
+  <rect x="56" y="592" width="1168" height="148" rx="14" fill="#1b1917" stroke="#292623" stroke-width="1.5"/>
+  <text x="84" y="626" class="mono" font-size="12" font-weight="600" fill="#f07246" letter-spacing="1.5">AUTOMATED CI/CD PIPELINE (GITHUB ACTIONS)</text>
 
   <g transform="translate(84, 646)">
-    <rect x="0" y="0" width="212" height="68" rx="10" fill="#09090b" stroke="#3f3f46"/>
-    <text x="16" y="28" class="mono" font-size="11" fill="#2dd4bf">01 · QUALITY</text>
-    <text x="16" y="50" class="sans" font-size="13" font-weight="600" fill="#fafafa">ESLint 9 + Vite Build</text>
+    <rect x="0" y="0" width="212" height="68" rx="10" fill="#121110" stroke="#423d37"/>
+    <text x="16" y="28" class="mono" font-size="11" fill="#f07246">01 · QUALITY</text>
+    <text x="16" y="50" class="sans" font-size="13" font-weight="600" fill="#faf8f4">ESLint 9 + Vite Build</text>
 
-    <path d="M 218 34 L 248 34" stroke="#2dd4bf" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M 218 34 L 248 34" stroke="#f07246" stroke-width="2" marker-end="url(#arrow)"/>
 
-    <rect x="254" y="0" width="246" height="68" rx="10" fill="#09090b" stroke="#3f3f46"/>
-    <text x="270" y="28" class="mono" font-size="11" fill="#2dd4bf">02 · BUILD &amp; PUBLISH</text>
-    <text x="270" y="50" class="sans" font-size="13" font-weight="600" fill="#fafafa">Docker Buildx → GHCR Cache</text>
+    <rect x="254" y="0" width="246" height="68" rx="10" fill="#121110" stroke="#423d37"/>
+    <text x="270" y="28" class="mono" font-size="11" fill="#f07246">02 · BUILD &amp; PUBLISH</text>
+    <text x="270" y="50" class="sans" font-size="13" font-weight="600" fill="#faf8f4">Docker Buildx → GHCR Cache</text>
 
-    <path d="M 506 34 L 536 34" stroke="#2dd4bf" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M 506 34 L 536 34" stroke="#f07246" stroke-width="2" marker-end="url(#arrow)"/>
 
-    <rect x="542" y="0" width="276" height="68" rx="10" fill="#09090b" stroke="#3f3f46"/>
-    <text x="558" y="28" class="mono" font-size="11" fill="#2dd4bf">03 · DEPLOY</text>
-    <text x="558" y="50" class="sans" font-size="13" font-weight="600" fill="#fafafa">Azure OIDC → Container Apps</text>
+    <rect x="542" y="0" width="276" height="68" rx="10" fill="#121110" stroke="#423d37"/>
+    <text x="558" y="28" class="mono" font-size="11" fill="#f07246">03 · DEPLOY</text>
+    <text x="558" y="50" class="sans" font-size="13" font-weight="600" fill="#faf8f4">Azure OIDC → Container Apps</text>
 
-    <path d="M 824 34 L 854 34" stroke="#2dd4bf" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M 824 34 L 854 34" stroke="#f07246" stroke-width="2" marker-end="url(#arrow)"/>
 
-    <rect x="860" y="0" width="252" height="68" rx="10" fill="#09090b" stroke="#134e4a"/>
-    <text x="876" y="28" class="mono" font-size="11" fill="#5eead4">04 · VERIFY</text>
-    <text x="876" y="50" class="sans" font-size="13" font-weight="600" fill="#fafafa">Revision Poll &amp; /health Probe</text>
+    <rect x="860" y="0" width="252" height="68" rx="10" fill="#121110" stroke="#652212"/>
+    <text x="876" y="28" class="mono" font-size="11" fill="#fa9e78">04 · VERIFY</text>
+    <text x="876" y="50" class="sans" font-size="13" font-weight="600" fill="#faf8f4">Revision Poll &amp; /health Probe</text>
   </g>
 </svg>

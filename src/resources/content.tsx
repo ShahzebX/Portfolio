@@ -60,17 +60,21 @@ const home: Home = {
   title: `${person.name} — ${person.role}`,
   description:
     "Backend & Full-Stack Software Engineer building scalable REST APIs, concurrency-safe relational systems, real-time and asynchronous architectures, and full-stack web applications with Node.js, PostgreSQL, TypeScript, React, and Java/Spring Boot.",
-  headline: <>Backend &amp; Full-Stack Software Engineer</>,
+  headline: (
+    <>
+      Reliable backends and full-stack systems built to hold up under load.
+    </>
+  ),
   featured: {
-    display: true,
-    title: "EventDesk — Real-Time Ticketing Platform",
+    display: false,
+    title: "EventDesk Ticketing",
     href: "/work/eventdesk-ticketing-platform",
   },
   subline: (
     <>
-      Building scalable APIs, concurrency-safe relational systems, real-time and
-      asynchronous architectures, and full-stack web applications with{" "}
-      <span className="font-medium text-zinc-900 dark:text-zinc-200">
+      I design transactional APIs, relational data models, real-time services,
+      and React interfaces with{" "}
+      <span className="font-medium text-zinc-950 dark:text-zinc-100">
         Node.js, PostgreSQL, TypeScript, React, and Java/Spring Boot
       </span>
       .
@@ -141,9 +145,9 @@ const about: About = {
         role: "Software Engineering Intern",
         achievements: [
           <>
-            Engineered a stateless full-stack Contact Management System with
-            Java 21, Spring Boot 4, Spring Security (single-pass HS256 JWT),
-            MySQL, Flyway, and React 19.
+            Engineered ContactSphere, a stateless full-stack contact management
+            platform with Java 21, Spring Boot 4, Spring Security (single-pass
+            HS256 JWT), MySQL, Flyway, and React 19.
           </>,
           <>
             Implemented owner-scoped relational schemas with fail-safe Flyway
@@ -269,7 +273,7 @@ const about: About = {
           { name: "GitHub Actions", icon: "githubactions" },
           { name: "JUnit 5 & Mockito", icon: "junit" },
           { name: "SonarQube", icon: "sonarqube" },
-          { name: "Maven" },
+          { name: "Maven", icon: "code" },
         ],
         images: [],
       },
@@ -303,50 +307,7 @@ const gallery: Gallery = {
   label: "Gallery",
   title: `Photo gallery – ${person.name}`,
   description: `A photo collection by ${person.name}`,
-  // Images by https://lorant.one
-  // These are placeholder images, replace with your own
-  images: [
-    {
-      src: "/images/gallery/horizontal-1.jpg",
-      alt: "image",
-      orientation: "horizontal",
-    },
-    {
-      src: "/images/gallery/vertical-4.jpg",
-      alt: "image",
-      orientation: "vertical",
-    },
-    {
-      src: "/images/gallery/horizontal-3.jpg",
-      alt: "image",
-      orientation: "horizontal",
-    },
-    {
-      src: "/images/gallery/vertical-1.jpg",
-      alt: "image",
-      orientation: "vertical",
-    },
-    {
-      src: "/images/gallery/vertical-2.jpg",
-      alt: "image",
-      orientation: "vertical",
-    },
-    {
-      src: "/images/gallery/horizontal-2.jpg",
-      alt: "image",
-      orientation: "horizontal",
-    },
-    {
-      src: "/images/gallery/horizontal-4.jpg",
-      alt: "image",
-      orientation: "horizontal",
-    },
-    {
-      src: "/images/gallery/vertical-3.jpg",
-      alt: "image",
-      orientation: "vertical",
-    },
-  ],
+  images: [],
 };
 
 export { person, social, newsletter, home, about, blog, work, gallery };
