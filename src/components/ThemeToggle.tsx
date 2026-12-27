@@ -33,7 +33,7 @@ export const ThemeToggle: React.FC = () => {
     return (
       <button
         type="button"
-        className="flex items-center justify-center p-2 rounded-full"
+        className="flex items-center justify-center min-w-[44px] min-h-[44px] sm:min-w-[38px] sm:min-h-[38px] p-2 rounded-full"
         aria-label="Toggle theme"
       >
         <div className="w-4 h-4" />
@@ -46,7 +46,7 @@ export const ThemeToggle: React.FC = () => {
       type="button"
       onClick={toggleTheme}
       className={cn(
-        "flex items-center justify-center p-2 rounded-full transition-colors",
+        "flex items-center justify-center min-w-[44px] min-h-[44px] sm:min-w-[38px] sm:min-h-[38px] p-2 rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-zinc-900",
         "text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white hover:bg-zinc-100 dark:hover:bg-zinc-800/80",
       )}
       aria-label={`Switch to ${currentTheme === "light" ? "dark" : "light"} mode`}

@@ -38,7 +38,7 @@ export function CopyEmailButton({ email, className }: CopyEmailButtonProps) {
       type="button"
       onClick={handleCopy}
       className={cn(
-        "inline-flex items-center gap-2 px-3.5 py-2 bg-white dark:bg-zinc-900/70 border border-zinc-200/90 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 hover:bg-zinc-100/80 dark:hover:bg-zinc-800/80 rounded-lg transition-colors text-sm font-medium text-zinc-800 dark:text-zinc-200",
+        "inline-flex items-center justify-center gap-2 min-h-[44px] px-3.5 py-2 bg-white dark:bg-zinc-900/70 border border-zinc-200/90 dark:border-zinc-800 hover:border-zinc-300 dark:hover:border-zinc-700 hover:bg-zinc-100/80 dark:hover:bg-zinc-800/80 rounded-lg transition-colors text-sm font-medium text-zinc-800 dark:text-zinc-200",
         copied &&
           "border-brand-500/60 dark:border-brand-500/60 text-brand-700 dark:text-brand-400",
         className,

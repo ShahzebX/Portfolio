@@ -19,7 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function Work() {
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-16">
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-16">
       {/* JSON-LD Schema */}
       <script
         type="application/ld+json"
@@ -43,17 +43,22 @@ export default function Work() {
 
       {/* Header Section */}
       <header className="mb-10 pb-8 border-b border-zinc-200/80 dark:border-zinc-800/80">
-        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight mb-3 text-zinc-950 dark:text-white">
+        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight mb-3 text-zinc-950 dark:text-white text-balance">
           {work.label}
         </h1>
-        <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl leading-relaxed">
-          Backend-first architectures, concurrency-safe APIs, containerized
-          full-stack platforms, and engineering case studies.
+        <p className="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl leading-relaxed text-pretty">
+          Architecture case studies covering concurrency-safe APIs, relational
+          schema integrity, containerized deployments, and full-stack web apps.
         </p>
       </header>
 
       {/* Featured Projects */}
-      <Projects featuredOnly layout="list" />
+      <section aria-labelledby="featured-projects-heading">
+        <h2 id="featured-projects-heading" className="sr-only">
+          Featured Projects
+        </h2>
+        <Projects featuredOnly layout="list" />
+      </section>
 
       {/* Earlier & Exploratory Projects */}
       <section

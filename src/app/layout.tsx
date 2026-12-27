@@ -111,26 +111,21 @@ export default async function RootLayout({
       </head>
       <body className="min-h-screen bg-zinc-50 dark:bg-zinc-950 text-zinc-950 dark:text-zinc-50 antialiased">
         <Providers>
-          {/* Skip to main content for accessibility */}
+          {/* Skip to main content for accessibility (fixed off-screen so focus never reflows siblings) */}
           <a
             href="#main-content"
-            className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-brand-600 focus:text-white focus:rounded-lg focus:shadow-lg"
+            className="fixed -top-24 left-4 z-[60] px-4 py-2.5 min-h-[44px] inline-flex items-center bg-brand-600 text-white text-sm font-medium rounded-lg shadow-lg transition-[top] duration-150 focus:top-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-600"
           >
             Skip to main content
           </a>
 
-          {/* Clean neutral canvas with whisper-subtle top highlight */}
+          {/* Warm archival paper / obsidian canvas (no synthetic glow gradients) */}
           <div
             className="fixed inset-0 -z-10 bg-zinc-50 dark:bg-zinc-950"
             aria-hidden="true"
           />
-          <div
-            className="fixed inset-x-0 top-0 h-[420px] -z-10 bg-gradient-to-b from-brand-500/[0.04] dark:from-brand-400/[0.05] to-transparent pointer-events-none"
-            aria-hidden="true"
-          />
 
           <div className="flex flex-col min-h-screen">
-            <div className="h-20 sm:h-24" aria-hidden="true" />
             <Header />
             <main id="main-content" className="flex-1 w-full">
               <RouteGuard>{children}</RouteGuard>
